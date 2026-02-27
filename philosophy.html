@@ -1,0 +1,376 @@
+<!-- Brand Philosophy Page -->
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Our Philosophy - Clean Roots</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2C5F2D", // Forest Green as primary
+                        gold: "#D4AF37", // Gold for accents
+                        "background-light": "#F9F8F4", // Warm off-white
+                        "background-dark": "#121212", // Deep charcoal
+                        "surface-light": "#FFFFFF",
+                        "surface-dark": "#1E1E1E",
+                        "text-light": "#333333",
+                        "text-dark": "#E0E0E0",
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"],
+                        display: ["Playfair Display", "serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "4px",
+                    },
+                },
+            },
+        };
+    </script>
+<style>::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569; 
+        }
+        .overlap-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-template-rows: auto;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark font-sans antialiased transition-colors duration-300">
+                        <!-- Header -->
+    <header style="font-family: 'Jost', sans-serif;" class="w-full px-8 py-5 flex items-center justify-between border-b border-[#2a3d34]/5 bg-[#fdfbf7] sticky top-0 z-50 transition-colors duration-300">
+        <div class="flex items-center gap-12">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center">
+                <img src="Clean Roots LOGO.png" alt="Clean Roots Logo" class="h-[44px] w-auto object-contain">
+            </a>
+            
+            <!-- Navigation -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="shop.html" class="text-xs font-semibold uppercase tracking-widest text-[#8c8c8c] hover:text-[#eeb430] transition-colors pb-1 border-b border-transparent">Shop</a>
+                <a href="philosophy.html" class="text-xs font-semibold uppercase tracking-widest text-[#2a3d34] hover:text-[#eeb430] transition-colors pb-1 border-b border-[#2a3d34]">Our Story</a>
+                <a href="farming.html" class="text-xs font-semibold uppercase tracking-widest text-[#8c8c8c] hover:text-[#eeb430] transition-colors pb-1 border-b border-transparent">Farming</a>
+                <a href="article.html" class="text-xs font-semibold uppercase tracking-widest text-[#8c8c8c] hover:text-[#eeb430] transition-colors pb-1 border-b border-transparent">Journal</a>
+                <a href="#" class="text-xs font-semibold uppercase tracking-widest text-[#8c8c8c] hover:text-[#eeb430] transition-colors pb-1 border-b border-transparent">Learn</a>
+                <a href="#" class="text-xs font-semibold uppercase tracking-widest text-[#8c8c8c] hover:text-[#eeb430] transition-colors pb-1 border-b border-transparent">Contact</a>
+            </nav>
+        </div>
+
+        <div class="flex items-center gap-6">
+            <!-- Search Bar -->
+            <div class="hidden lg:flex items-center bg-[#2a3d34]/5 rounded-full px-4 py-1.5 w-72 border border-transparent focus-within:border-[#eeb430]/30 transition-colors">
+                <span class="material-icons-outlined text-[#8c8c8c] text-sm mr-2 flex-shrink-0">search</span>
+                <input type="text" placeholder="Search" class="bg-transparent border-none text-xs text-[#2a3d34] w-full focus:ring-0 p-0 placeholder:text-[#8c8c8c] focus:outline-none">
+            </div>
+
+            <!-- Icons -->
+            <div class="flex items-center gap-4 text-[#2a3d34]">
+                <button class="relative hover:text-[#eeb430] transition-colors flex items-center justify-center p-1">
+                    <span class="material-icons-outlined">shopping_bag</span>
+                    <!-- Notification Dot -->
+                    <span class="absolute top-[4px] right-[2px] w-1.5 h-1.5 bg-[#2a3d34] rounded-full"></span>
+                </button>
+                <button class="hover:text-[#eeb430] transition-colors hidden sm:flex items-center justify-center p-1">
+                    <span class="material-icons-outlined">person_outline</span>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" aria-expanded="false" aria-label="Toggle mobile menu" class="md:hidden text-[#2a3d34] flex items-center justify-center p-2 -mr-2 hover:text-[#eeb430] transition-colors">
+                <span class="material-icons-outlined">menu</span>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="fixed top-[85px] left-0 right-0 bottom-0 z-40 bg-[#fdfbf7] border-t border-[#2a3d34]/5 md:hidden transition-all duration-300 ease-in-out opacity-0 pointer-events-none translate-y-4 flex flex-col" style="overflow-y: auto; height: calc(100vh - 85px);">
+            <nav class="flex flex-col px-8 pt-8 pb-32 gap-3 h-full overflow-y-auto">
+                <a href="shop.html" class="flex items-center py-3 text-sm font-semibold uppercase tracking-widest text-[#2a3d34] hover:text-[#eeb430] transition-colors">Shop</a>
+                <a href="philosophy.html" class="flex items-center py-3 text-sm font-semibold uppercase tracking-widest text-[#2a3d34] hover:text-[#eeb430] transition-colors">Our Story</a>
+                <a href="farming.html" class="flex items-center py-3 text-sm font-semibold uppercase tracking-widest text-[#2a3d34] hover:text-[#eeb430] transition-colors">Farming</a>
+                <a href="article.html" class="flex items-center py-3 text-sm font-semibold uppercase tracking-widest text-[#2a3d34] hover:text-[#eeb430] transition-colors">Journal</a>
+                <a href="#" class="flex items-center py-3 text-sm font-semibold uppercase tracking-widest text-[#2a3d34] hover:text-[#eeb430] transition-colors">Learn</a>
+                <a href="#" class="flex items-center py-3 text-sm font-semibold uppercase tracking-widest text-[#2a3d34] hover:text-[#eeb430] transition-colors">Contact</a>
+                <div class="h-px w-full bg-[#2a3d34]/5 my-4"></div>
+                <button class="flex items-center justify-center gap-2 bg-[#2a3d34]/5 py-4 rounded-sm text-xs font-bold uppercase tracking-widest text-[#2a3d34]">
+                    <span class="material-icons-outlined text-base">person_outline</span> Account
+                </button>
+            </nav>
+        </div>
+        
+        <!-- Mobile Menu JS Toggle -->
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const btn = document.getElementById('mobile-menu-btn');
+                const menu = document.getElementById('mobile-menu');
+                const icon = btn ? btn.querySelector('span') : null;
+                
+                if (btn && menu && icon) {
+                    btn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const isClosed = menu.classList.contains('opacity-0');
+                        if (isClosed) {
+                            menu.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+                            menu.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                            icon.textContent = 'close';
+                            btn.setAttribute('aria-expanded', 'true');
+                            document.body.style.overflow = 'hidden';
+                            // Lock mobile Safari
+                            document.body.style.position = 'fixed';
+                            document.body.style.width = '100%';
+                        } else {
+                            menu.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                            menu.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                            icon.textContent = 'menu';
+                            btn.setAttribute('aria-expanded', 'false');
+                            document.body.style.overflow = '';
+                            document.body.style.position = '';
+                            document.body.style.width = '';
+                        }
+                    });
+                }
+            });
+        </script>
+    </header>
+<header class="pt-32 pb-20 overflow-hidden relative">
+<div class="max-w-7xl mx-auto px-6">
+<div class="overlap-grid gap-6 items-center">
+<div class="col-span-12 lg:col-span-5 relative z-10 lg:pl-10 order-2 lg:order-1 mt-8 lg:mt-0">
+<p class="text-primary font-medium tracking-[0.2em] uppercase text-xs mb-4">Established 2021</p>
+<h1 class="font-display text-5xl md:text-7xl font-light text-gray-900 dark:text-white leading-tight mb-8">
+                        Rooted in <br/><span class="italic text-primary">Origin.</span>
+</h1>
+<p class="text-lg md:text-xl text-gray-600 dark:text-gray-300 font-light leading-relaxed mb-8 max-w-md">
+                        We believe true wellness lies at the intersection of ancestral wisdom and modern scientific rigor. Welcome to the Clean Roots philosophy.
+                    </p>
+<div class="flex items-center space-x-4">
+<div class="h-px w-16 bg-primary"></div>
+<span class="font-display italic text-gray-500 dark:text-gray-400">Read our manifesto</span>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-7 relative order-1 lg:order-2">
+<div class="relative">
+<img alt="Hands holding organic soil with a small sprout" class="w-full h-[500px] object-cover rounded-sm shadow-2xl filter brightness-90 dark:brightness-75 grayscale hover:grayscale-0 transition duration-700 ease-in-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDM4uNdtQRmVhWXXNVLJAy6xdyQrqbY46YAsHhQw1SBDA5x0XQ4afvDSO7_9Ugf3It-pi95ijsetrQ3L1Pd5jLCdWSx494-dDfCRVa4x16Ln5LKldoYFDBK1QO3ZsjXJmy6uWD-uWpaE2O2dJBR2IofTznFzfC_Mo-eSXh7KyJ5CPPDiuEG3dS2d7zix8Sszmz_KkMUaI4g4HyooLZPET8iJMXnrMlf5Gn-Eb1Dp6S29R5Vw-pQzJx-wvAg8iCRYLi8Uhg0MOtvcLYM"/>
+<div class="absolute -bottom-10 -left-10 w-48 h-48 bg-background-light dark:bg-background-dark p-4 hidden lg:block shadow-lg">
+<img alt="Close up of laboratory glassware" class="w-full h-full object-cover grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC49xk0X4cKBU0hF9f6N5_03IqnjlNzEy2bHUqa3iAK04ktEaT5AYaOakFmQXXka7u6ABFvksUrHEBlKhhAO7xcRkAlMSQtrZtUqTDUOzvh4ng9MPihqwOK9YDvaL1TKWdxTWU2w13MX8bmYLT-F7qV-gnB6ufP_4f3PTQuLAO4u3-kDzoQlWhO6WMsLkTQsxMYjxdZA2TASSavrhEM_eWYl3j4lZv2lz45OcNpYQt5cyG6o90pQvbMJkHXs8k3lUKBq4ploYdtc6t4"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<section class="bg-primary py-24 px-6 relative">
+<div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCHcMq9wPiH9xf7bAnnWVXOyEN5ZlFO88130jeZjIbM3qTJMtXgA8mommxQi3DbySpBY45tW2-Y5Du6x_xi8j3Sd4t_-0Eb3WaSRFTNitMFUQ7ytEF71_Lvo1-YgocrJ_l9yEZ4K5TH_9DQgMAr9WUvLcqafcWC7TxSFt9SyLCx0SSVCPdJ6PM96AaqWD4KERgBr1Z0NXWhKy2s3N9eV29cA4-sufxkg0IN7C8a3LvXXUZ0TnKx_xzw85NHX6GaBh4OoXQiKoZAZOmP');"></div>
+<div class="max-w-4xl mx-auto text-center relative z-10">
+<span class="material-icons-outlined text-gold text-5xl mb-6">format_quote</span>
+<h2 class="font-display text-3xl md:text-5xl leading-snug text-white font-medium italic">
+                To restore the broken link between the <span class="text-gold border-b border-gold/50 pb-1">urban home</span> and the <span class="text-gold border-b border-gold/50 pb-1">honest soil</span>, ensuring every ingredient tells a story of purity, tradition, and verifiable science.
+            </h2>
+<p class="mt-8 text-white/80 uppercase tracking-widest text-sm font-semibold">— The Clean Roots Promise</p>
+</div>
+</section>
+<section class="py-24 bg-surface-light dark:bg-surface-dark">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex flex-col lg:flex-row gap-16 items-center">
+<div class="lg:w-1/2 relative">
+<div class="relative z-10 pl-8 pt-8">
+<img alt="Indian farmer in a field looking at crops" class="w-full h-[600px] object-cover rounded-sm shadow-xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChqO0u1Tq0MW3ewYKOdiCaZixn5mBZgpWzeRRsUGbRYJtYZDJn4Y_mEumkVXkGnZQnI8aUJZ1LAUrMn9QatFH6RUO4DRnRXoeDfLDry_7b1ZZ8AqMALdWpsOst0qZI5jKcPsAp5zB6wwaxLvNn0dZTVeePe4471J_87QqkOfGPZF9jk3zI7jsxFm6cbB5klSTYnPmZIOqG4S0011yPHKW3Gp3NBxH-kNc9SsnQEfRCwDlpIfgp_pae8ac9do3PrVEPghLAxhUiVi4t"/>
+</div>
+<div class="absolute top-0 left-0 w-3/4 h-3/4 border border-primary dark:border-white/20 z-0"></div>
+</div>
+<div class="lg:w-1/2 lg:pl-12">
+<span class="text-gold font-serif italic text-2xl block mb-2">Our Heritage</span>
+<h3 class="font-display text-4xl text-gray-900 dark:text-white mb-6">Traditional Wisdom</h3>
+<p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-6 font-light">
+                        Before "organic" was a label, it was simply a way of life. We source from multi-generational farmers across the Deccan Plateau who still practice Vedic agriculture—using Panchagavya composts and natural pest repellents.
+                    </p>
+<p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-8 font-light">
+                        We don't just buy their produce; we preserve their culture. By documenting these fading practices, we ensure that the knowledge of the soil is passed down, not just the harvest.
+                    </p>
+<div class="grid grid-cols-2 gap-8 border-t border-gray-200 dark:border-gray-700 pt-8">
+<div>
+<span class="block text-3xl font-display text-primary mb-1">50+</span>
+<span class="text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">Partner Farmers</span>
+</div>
+<div>
+<span class="block text-3xl font-display text-primary mb-1">100%</span>
+<span class="text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400">Heirloom Seeds</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 bg-background-light dark:bg-background-dark overflow-hidden">
+<div class="max-w-7xl mx-auto px-6">
+<div class="overlap-grid relative">
+<div class="col-span-12 lg:col-span-5 lg:col-start-8 row-start-1 z-20 bg-white dark:bg-zinc-800 p-10 lg:p-12 shadow-2xl lg:mt-24 rounded-sm">
+<span class="text-primary font-serif italic text-2xl block mb-2">Our Method</span>
+<h3 class="font-display text-4xl text-gray-900 dark:text-white mb-6">Scientific Integrity</h3>
+<p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-6 font-light">
+                        Tradition guides us, but science validates us. In an industry rife with Greenwashing, we choose radical transparency. Every batch of our bath powders, oils, and nutritional supplements undergoes rigorous HPLC testing.
+                    </p>
+<ul class="space-y-4 mt-6">
+<li class="flex items-start">
+<span class="material-icons-outlined text-gold mr-3 mt-1">check_circle</span>
+<span class="text-gray-700 dark:text-gray-200 text-sm">Heavy metal screening for lead and mercury below detectable limits.</span>
+</li>
+<li class="flex items-start">
+<span class="material-icons-outlined text-gold mr-3 mt-1">check_circle</span>
+<span class="text-gray-700 dark:text-gray-200 text-sm">Active compound verification (Curcumin, Piperine content).</span>
+</li>
+<li class="flex items-start">
+<span class="material-icons-outlined text-gold mr-3 mt-1">check_circle</span>
+<span class="text-gray-700 dark:text-gray-200 text-sm">Microbial load testing for shelf stability without synthetic preservatives.</span>
+</li>
+</ul>
+</div>
+<div class="col-span-12 lg:col-span-8 lg:col-start-1 row-start-1 z-10">
+<img alt="Scientist looking through a microscope in a modern lab" class="w-full h-[600px] object-cover filter brightness-75 rounded-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCav6jEdZvn6y2wHHbacBgxeBwY24gpzTHBcctu-6wov-rHwWsRV71fHfQJ5fBuDr-Y7brOtVlxWx66WGbSa5-PJaUJxxWf8C3T3bMtkOuKuvzDvmOFTv38OBr2qWS6u2l-FSN5ve-C-bgCWs1EiPKTTXkinKflYTGWlolF9GMZ8YE2qfZHtdShnANAOv78Lt6Kzg6824I4Mz0cU5n83zRBKF-L4WOVhbzlAgTfI0pmujCuJaZV5vcPox9ZptsvbObTs9gTIK2yzLfy"/>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 bg-surface-light dark:bg-surface-dark border-t border-gray-200 dark:border-gray-800">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16">
+<h3 class="font-display text-3xl md:text-4xl text-gray-900 dark:text-white mb-4">From Soil to Soul</h3>
+<p class="text-gray-500 dark:text-gray-400 max-w-2xl mx-auto">Our rigorous 4-step verification process ensures that what you put on your body is as pure as nature intended.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<div class="group p-6 border border-gray-100 dark:border-gray-800 hover:border-primary/30 dark:hover:border-primary/30 transition duration-300 rounded-sm bg-background-light dark:bg-background-dark">
+<div class="h-12 w-12 bg-primary/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition duration-300 text-primary">
+<span class="material-icons-outlined">agriculture</span>
+</div>
+<h4 class="font-display text-xl text-gray-900 dark:text-white mb-3">1. Ethical Sourcing</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">Direct trade with farmers ensuring fair wages and verifying organic soil preparation methods.</p>
+</div>
+<div class="group p-6 border border-gray-100 dark:border-gray-800 hover:border-primary/30 dark:hover:border-primary/30 transition duration-300 rounded-sm bg-background-light dark:bg-background-dark">
+<div class="h-12 w-12 bg-primary/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition duration-300 text-primary">
+<span class="material-icons-outlined">science</span>
+</div>
+<h4 class="font-display text-xl text-gray-900 dark:text-white mb-3">2. Lab Verification</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">Samples are sent to NABL accredited labs to test for pesticides and active potency.</p>
+</div>
+<div class="group p-6 border border-gray-100 dark:border-gray-800 hover:border-primary/30 dark:hover:border-primary/30 transition duration-300 rounded-sm bg-background-light dark:bg-background-dark">
+<div class="h-12 w-12 bg-primary/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition duration-300 text-primary">
+<span class="material-icons-outlined">soup_kitchen</span>
+</div>
+<h4 class="font-display text-xl text-gray-900 dark:text-white mb-3">3. Slow Batching</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">Products are handcrafted in small batches using cold-process methods to retain nutrients.</p>
+</div>
+<div class="group p-6 border border-gray-100 dark:border-gray-800 hover:border-primary/30 dark:hover:border-primary/30 transition duration-300 rounded-sm bg-background-light dark:bg-background-dark">
+<div class="h-12 w-12 bg-primary/10 rounded-full flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition duration-300 text-primary">
+<span class="material-icons-outlined">inventory_2</span>
+</div>
+<h4 class="font-display text-xl text-gray-900 dark:text-white mb-3">4. Eco Packaging</h4>
+<p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">Packed in glass, tin, or recycled paper. Zero plastic touching the product.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 bg-background-light dark:bg-background-dark">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+<div class="order-2 lg:order-1">
+<h3 class="font-display text-4xl text-gray-900 dark:text-white mb-6">The Founders</h3>
+<p class="text-lg italic font-display text-primary mb-6">"We started Clean Roots because we couldn't find products we trusted for our own families."</p>
+<p class="text-gray-600 dark:text-gray-300 leading-relaxed mb-6 font-light">
+                        Founded by Rahul and Ananya, two urbanites who retreated to their ancestral village during the pandemic. Witnessing the stark difference between supermarket "natural" products and the raw botanicals used by village elders, they embarked on a journey to bridge the gap.
+                    </p>
+<button class="border border-gray-900 dark:border-white text-gray-900 dark:text-white px-8 py-3 text-sm uppercase tracking-widest hover:bg-gray-900 hover:text-white dark:hover:bg-white dark:hover:text-black transition duration-300">
+                        Meet the Full Team
+                    </button>
+</div>
+<div class="order-1 lg:order-2 grid grid-cols-2 gap-4">
+<img alt="Founder walking in nature" class="w-full h-80 object-cover rounded-sm mt-12" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOgrbRvkJv_4g7MxiPT0axUlO0Q_YvXjLPCBWUBE4olrC7Xveon1KvVvxXNKarroOpQU-tDp5rNg3ZdNRgPgfQ_9o7LkyuIVGyVZ2neqnLXLE5n0qu-iOuvBqKaa4Va29u4-I6t3rN0iR7ijqM2SAe_UvPIreHKb5SAE9wCBCLeCuU_YdeNbso0BxehisFe8mLe4xm-Ocv-D7lb-9dSrpZcZB3HIw5zQwayzMiRxsbmaQvdW-rwJt4g3lgXjz7F6IxqDX_vfMzYNCm"/>
+<img alt="Founder inspecting herbs" class="w-full h-80 object-cover rounded-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHxk18jMO5f5tAegptr0a8-6w_be8w8VzVWORmItIzYBar22sFhF15Z98xPa70Bx7FueQQGFt93c70qYOS_jnVvYr6pQfIlUphFMEn8y_mlVEDN4HvStHmiHL8Nsvohe7ScYySBjv49-VLSWcAsz5g2A0pqJ4gbnEt7jt1hIMlFbreeOQcyvcFh2UjTvT22-BtqdNKOJlEAryk1rS8czllRBlu56fxyt8WAlu0oP1Apa0L0EokEmS92K3Qccn2zO_fFSdRFgtXnVC8"/>
+</div>
+</div>
+</div>
+</section>
+<footer class="bg-gray-900 text-white pt-20 pb-10">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16 border-b border-gray-800 pb-12">
+<div class="lg:col-span-2">
+<div class="flex items-center space-x-2 mb-6">
+<img src="Clean Roots LOGO.png" alt="Clean Roots Logo" class="h-10 w-auto filter brightness-0 invert">
+</div>
+<p class="text-gray-400 mb-8 max-w-sm font-light">
+                        Redefining wellness through transparency, tradition, and scientific integrity. Join us in the movement for honest living.
+                    </p>
+<div class="flex space-x-4">
+<a class="w-10 h-10 border border-gray-700 rounded-full flex items-center justify-center hover:bg-primary hover:border-primary transition" href="#"><span class="text-sm">IG</span></a>
+<a class="w-10 h-10 border border-gray-700 rounded-full flex items-center justify-center hover:bg-primary hover:border-primary transition" href="#"><span class="text-sm">FB</span></a>
+<a class="w-10 h-10 border border-gray-700 rounded-full flex items-center justify-center hover:bg-primary hover:border-primary transition" href="#"><span class="text-sm">TW</span></a>
+</div>
+</div>
+<div>
+<h5 class="text-sm uppercase tracking-widest mb-6 text-gray-500">Shop</h5>
+<ul class="space-y-3">
+<li><a class="text-gray-300 hover:text-primary transition font-light" href="#">Skincare</a></li>
+<li><a class="text-gray-300 hover:text-primary transition font-light" href="#">Wellness Supplements</a></li>
+<li><a class="text-gray-300 hover:text-primary transition font-light" href="#">Hair Care</a></li>
+<li><a class="text-gray-300 hover:text-primary transition font-light" href="#">Gifting Bundles</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-sm uppercase tracking-widest mb-6 text-gray-500">Company</h5>
+<ul class="space-y-3">
+<li><a class="text-gray-300 hover:text-primary transition font-light" href="#">Our Philosophy</a></li>
+<li><a class="text-gray-300 hover:text-primary transition font-light" href="#">Lab Reports</a></li>
+<li><a class="text-gray-300 hover:text-primary transition font-light" href="#">Sustainability</a></li>
+<li><a class="text-gray-300 hover:text-primary transition font-light" href="#">Contact Us</a></li>
+</ul>
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center text-sm text-gray-600">
+<p>© 2023 Clean Roots India Pvt Ltd. All rights reserved.</p>
+<div class="flex space-x-6 mt-4 md:mt-0">
+<a class="hover:text-gray-400" href="#">Privacy Policy</a>
+<a class="hover:text-gray-400" href="#">Terms of Service</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Check for saved user preference, if any, on load of the website
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+        // Simple toggle function for demo purposes (can be attached to a button)
+        function toggleDarkMode() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+        }
+    </script>
+<button class="fixed bottom-6 right-6 z-50 p-3 bg-white dark:bg-zinc-800 rounded-full shadow-lg border border-gray-200 dark:border-gray-700 text-gray-800 dark:text-white hover:scale-110 transition-transform" onclick="toggleDarkMode()">
+<span class="material-icons-outlined block dark:hidden">dark_mode</span>
+<span class="material-icons-outlined hidden dark:block">light_mode</span>
+</button>
+
+</body></html>

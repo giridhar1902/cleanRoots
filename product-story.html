@@ -1,0 +1,328 @@
+<!-- Product Story Detail Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Golden Soul of the Earth - Clean Roots</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "brand-dark": "#23392a",
+                        "brand-beige": "#fdfbf7",   
+                        "brand-accent": "#b88655",  
+                        "brand-light": "#ffffff",
+                        "brand-text": "#2a2a2a",
+                        "brand-gray": "#9ca3af",
+                    },
+                    fontFamily: {
+                        "serif": ["Playfair Display", "serif"],
+                        "sans": ["Jost", "sans-serif"],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans text-brand-text bg-brand-beige antialiased selection:bg-brand-accent selection:text-white">
+
+    <!-- Hero Section with Header overlay -->
+    <section class="relative w-full h-[85vh] flex flex-col">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-black/40 z-10"></div>
+            <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBObmk1NVnxHJ7qdr0AyE5rznYvlWWvWhKYCc8TVVHfAumvEigKI9qpoM0aHqniLfubbaQ3mJckqXG8ln_5ehgLZSXT807glwmtmBojNaDuSt9CgHbo315Xt0B-UrT_zoqtI5nHWJCnQK_zhfFmG1pNAzECw3roNXGftEaj-EW6ACqQAcah2rJLJBpWfKlw8quu6ToOYKoWc6hBu9ZaVloh9WwL1RHSQFrsA5yYwQzzbzw0Cm7-kGTkJGpyHVyjSGczdlQg8ZXVIKr7');" data-alt="Golden jaggery boiling in large iron pan over fire"></div>
+            <div class="absolute bottom-0 inset-x-0 h-48 bg-gradient-to-t from-brand-beige to-transparent z-10"></div>
+        </div>
+
+                                <!-- Header -->
+    <header style="font-family: 'Jost', sans-serif;" class="w-full px-8 py-5 flex items-center justify-between border-b border-[#2a3d34]/5 bg-[#fdfbf7] sticky top-0 z-50 transition-colors duration-300">
+        <div class="flex items-center gap-12">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center">
+                <img src="Clean Roots LOGO.png" alt="Clean Roots Logo" class="h-[44px] w-auto object-contain">
+            </a>
+            
+            <!-- Navigation -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="shop.html" class="text-xs font-semibold uppercase tracking-widest text-[#2a3d34] hover:text-[#eeb430] transition-colors pb-1 border-b border-[#2a3d34]">Shop</a>
+                <a href="philosophy.html" class="text-xs font-semibold uppercase tracking-widest text-[#8c8c8c] hover:text-[#eeb430] transition-colors pb-1 border-b border-transparent">Our Story</a>
+                <a href="farming.html" class="text-xs font-semibold uppercase tracking-widest text-[#8c8c8c] hover:text-[#eeb430] transition-colors pb-1 border-b border-transparent">Farming</a>
+                <a href="article.html" class="text-xs font-semibold uppercase tracking-widest text-[#8c8c8c] hover:text-[#eeb430] transition-colors pb-1 border-b border-transparent">Journal</a>
+                <a href="#" class="text-xs font-semibold uppercase tracking-widest text-[#8c8c8c] hover:text-[#eeb430] transition-colors pb-1 border-b border-transparent">Learn</a>
+                <a href="#" class="text-xs font-semibold uppercase tracking-widest text-[#8c8c8c] hover:text-[#eeb430] transition-colors pb-1 border-b border-transparent">Contact</a>
+            </nav>
+        </div>
+
+        <div class="flex items-center gap-6">
+            <!-- Search Bar -->
+            <div class="hidden lg:flex items-center bg-[#2a3d34]/5 rounded-full px-4 py-1.5 w-72 border border-transparent focus-within:border-[#eeb430]/30 transition-colors">
+                <span class="material-icons-outlined text-[#8c8c8c] text-sm mr-2 flex-shrink-0">search</span>
+                <input type="text" placeholder="Search" class="bg-transparent border-none text-xs text-[#2a3d34] w-full focus:ring-0 p-0 placeholder:text-[#8c8c8c] focus:outline-none">
+            </div>
+
+            <!-- Icons -->
+            <div class="flex items-center gap-4 text-[#2a3d34]">
+                <button class="relative hover:text-[#eeb430] transition-colors flex items-center justify-center p-1">
+                    <span class="material-icons-outlined">shopping_bag</span>
+                    <!-- Notification Dot -->
+                    <span class="absolute top-[4px] right-[2px] w-1.5 h-1.5 bg-[#2a3d34] rounded-full"></span>
+                </button>
+                <button class="hover:text-[#eeb430] transition-colors hidden sm:flex items-center justify-center p-1">
+                    <span class="material-icons-outlined">person_outline</span>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" aria-expanded="false" aria-label="Toggle mobile menu" class="md:hidden text-[#2a3d34] flex items-center justify-center p-2 -mr-2 hover:text-[#eeb430] transition-colors">
+                <span class="material-icons-outlined">menu</span>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="fixed top-[85px] left-0 right-0 bottom-0 z-40 bg-[#fdfbf7] border-t border-[#2a3d34]/5 md:hidden transition-all duration-300 ease-in-out opacity-0 pointer-events-none translate-y-4 flex flex-col" style="overflow-y: auto; height: calc(100vh - 85px);">
+            <nav class="flex flex-col px-8 pt-8 pb-32 gap-3 h-full overflow-y-auto">
+                <a href="shop.html" class="flex items-center py-3 text-sm font-semibold uppercase tracking-widest text-[#2a3d34] hover:text-[#eeb430] transition-colors">Shop</a>
+                <a href="philosophy.html" class="flex items-center py-3 text-sm font-semibold uppercase tracking-widest text-[#2a3d34] hover:text-[#eeb430] transition-colors">Our Story</a>
+                <a href="farming.html" class="flex items-center py-3 text-sm font-semibold uppercase tracking-widest text-[#2a3d34] hover:text-[#eeb430] transition-colors">Farming</a>
+                <a href="article.html" class="flex items-center py-3 text-sm font-semibold uppercase tracking-widest text-[#2a3d34] hover:text-[#eeb430] transition-colors">Journal</a>
+                <a href="#" class="flex items-center py-3 text-sm font-semibold uppercase tracking-widest text-[#2a3d34] hover:text-[#eeb430] transition-colors">Learn</a>
+                <a href="#" class="flex items-center py-3 text-sm font-semibold uppercase tracking-widest text-[#2a3d34] hover:text-[#eeb430] transition-colors">Contact</a>
+                <div class="h-px w-full bg-[#2a3d34]/5 my-4"></div>
+                <button class="flex items-center justify-center gap-2 bg-[#2a3d34]/5 py-4 rounded-sm text-xs font-bold uppercase tracking-widest text-[#2a3d34]">
+                    <span class="material-icons-outlined text-base">person_outline</span> Account
+                </button>
+            </nav>
+        </div>
+        
+        <!-- Mobile Menu JS Toggle -->
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const btn = document.getElementById('mobile-menu-btn');
+                const menu = document.getElementById('mobile-menu');
+                const icon = btn ? btn.querySelector('span') : null;
+                
+                if (btn && menu && icon) {
+                    btn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const isClosed = menu.classList.contains('opacity-0');
+                        if (isClosed) {
+                            menu.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+                            menu.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                            icon.textContent = 'close';
+                            btn.setAttribute('aria-expanded', 'true');
+                            document.body.style.overflow = 'hidden';
+                            // Lock mobile Safari
+                            document.body.style.position = 'fixed';
+                            document.body.style.width = '100%';
+                        } else {
+                            menu.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                            menu.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                            icon.textContent = 'menu';
+                            btn.setAttribute('aria-expanded', 'false');
+                            document.body.style.overflow = '';
+                            document.body.style.position = '';
+                            document.body.style.width = '';
+                        }
+                    });
+                }
+            });
+        </script>
+    </header>
+
+        <!-- Hero Content -->
+        <div class="relative z-20 flex-1 flex flex-col items-center justify-center text-center px-6">
+            <span class="text-xs tracking-[0.2em] font-bold text-brand-accent uppercase mb-6">Ingredient Story / 001</span>
+            <h2 class="text-5xl md:text-7xl font-serif text-white mb-6 drop-shadow-md">The Golden Soul of <br>the Earth</h2>
+            <p class="text-lg md:text-xl text-white/90 font-serif italic mb-12 drop-shadow-sm">Savoring the lost art of natural jaggery-making.</p>
+            
+            <div class="flex flex-wrap justify-center gap-8 md:gap-16 text-[10px] md:text-xs font-semibold tracking-widest text-white uppercase border-t border-white/20 pt-8 mt-4 w-full max-w-2xl">
+                <div class="flex flex-col gap-1 items-center">
+                    <span class="text-white/60">Region</span>
+                    <span>Western Ghats</span>
+                </div>
+                <div class="flex flex-col gap-1 items-center">
+                    <span class="text-white/60">Method</span>
+                    <span>Certified Organic</span>
+                </div>
+                <div class="flex flex-col gap-1 items-center">
+                    <span class="text-white/60">Batch</span>
+                    <span>Small Production</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="w-full max-w-3xl mx-auto px-6 py-16 text-lg text-brand-text/80 leading-relaxed font-serif">
+        
+        <!-- Intro Paragraph -->
+        <p class="mb-16">
+            <span class="float-left text-6xl md:text-7xl text-brand-accent pr-4 font-serif leading-[0.8]">I</span>n the rural heartlands of India, winter brings with it a distinctive aroma. It is sweet, earthy, and unmistakably smoky. It is the scent of sugarcane juice boiling in massive iron cauldrons, slowly transforming into the golden blocks we know as Jaggery, or Gur. For centuries, this wasn't just a sweetener; it was a medicine, a digestif, and a symbol of auspicious beginnings.
+        </p>
+
+        <!-- Origin Story -->
+        <div class="mb-16">
+            <h3 class="text-3xl text-brand-dark mb-6">01. The Origin Story</h3>
+            <p class="mb-6">
+                Long before refined sugar bleached our palates, our ancestors revered the sugarcane plant. The process was ritualistic. Farmers would cut the cane by hand, crush it using stone or wooden presses powered by oxen, and collect the sap. 
+            </p>
+            <p class="mb-10">
+                This sap, raw and teeming with minerals, was then clarified using vegetable coagulants like wild okra (bhindi) stems—never chemicals. The result was a sweetener that retained its iron, magnesium, potassium, and zinc still intact within its amber crystalline structure.
+            </p>
+
+            <figure class="mb-10 text-center">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp7UWtW3qSEeBrL6Qar_NkO02AWXBZYvUfUCzUvrk1OIPVfQdmz3_g3D7vJnungTbkEPOikkvUTEvIfRr4bU9pwvXguIGjabAFJJfYGNoSm8sPhj3em1wrXDIi9krDbttO1O_z7oe7MlWHx2MXGbaOQ-N2wL5RLlrdNAcdHu1v0cyA7ull9c68z-ho0J2Y7SGNL1OIR2AxV5E7qM2147bxMY4rogbE391g1KOa6rB6niprkWEl07TzBbucZ-qhbE8o3I5z-KHQ_6EJ" alt="Sugarcane field" class="w-full h-auto aspect-[21/9] object-cover mb-4">
+                <figcaption class="text-[10px] tracking-widest uppercase text-brand-gray font-sans font-semibold">Sugarcane field at harvest dawn</figcaption>
+            </figure>
+        </div>
+
+        <!-- How it is grown box -->
+        <div class="bg-white p-8 md:p-12 mb-16 relative">
+            <div class="absolute top-8 right-8 text-brand-beige opacity-50"><span class="material-icons-outlined" style="font-size: 64px;">agriculture</span></div>
+            <h3 class="text-2xl text-brand-dark mb-8 font-serif italic">How This Is Grown</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-6 gap-x-8 relative z-10 font-sans text-sm font-medium text-brand-text">
+                <div class="flex items-start gap-3">
+                    <span class="material-icons-outlined text-brand-accent text-lg mt-0.5">check_circle</span>
+                    <span>Certified organic practices</span>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="material-icons-outlined text-brand-accent text-lg mt-0.5">compost</span>
+                    <span>Nourished with natural compost</span>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="material-icons-outlined text-brand-accent text-lg mt-0.5">shield</span>
+                    <span>Neem-based crop protection</span>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="material-icons-outlined text-brand-accent text-lg mt-0.5">science</span>
+                    <span>Soil health periodically tested</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quote -->
+        <div class="bg-white p-10 md:p-14 mb-16 text-center border-l-4 border-brand-accent shadow-sm">
+            <h3 class="text-3xl md:text-4xl text-brand-accent font-serif italic leading-tight">
+                "We don't just extract sweetness; we preserve the sunlight trapped within the cane."
+            </h3>
+        </div>
+
+        <!-- Modern Dilemma -->
+        <div class="mb-16">
+            <h3 class="text-3xl text-brand-dark mb-6">02. The Modern Dilemma</h3>
+            <p class="mb-6">
+                As urbanization swept through the country, convenience replaced craft. The demand for bright, perfectly uniform jaggery led producers to cut corners. To achieve that unnaturally golden hue, sodium hydrosulphite and other bleaching agents were introduced into the cauldrons.
+            </p>
+            <p>
+                The modern market became flooded with 'chemically clarified' jaggery — pretty to look at, but stripped of its nutritional essence and laden with harmful residues. We had traded health for aesthetics, forgetting that real food is rarely perfect in appearance.
+            </p>
+        </div>
+
+        <!-- Returning to Roots -->
+        <div class="mb-24">
+            <h3 class="text-3xl text-brand-dark mb-6">03. Returning to Roots</h3>
+            <p class="mb-8">
+                At Clean Roots, we decided to step back in time. We partnered with third-generation farmers in Mandya who still stoke their traditional jaggery pans. We made a pact: no bright yellow colors, no chemicals, no shortcuts.
+            </p>
+            
+            <div class="flex flex-col md:flex-row gap-8 items-center bg-white p-6 shadow-sm mb-8">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgQMzFvC3X6TCT4qsfxd3ajP5-YFtBQie4rnqWRbH_e5zq5VmHpXEt4Ask66dzypNw4htRocEX0mZJqcpIRprFOyciYZhX1_bj_9V5H2vmN5ookWoFvxMr0R2MchnuQj69OOwzUaDUt7uwAjj4Yt8kkK0Mcaqu0I7YB4ak2xmEOS8XDmqtjc4aUqTxPRKtmTFKLN8dWizbZKm0PidhTgMy9uERvhVDAoI1X1WcQZ9q90EfgV-eXEYh-_w7neGRpNZkVCMJaaUT-ajD" alt="Dark organic jaggery pieces" class="w-full md:w-1/2 aspect-[4/3] object-cover rounded-sm">
+                <div class="md:w-1/2 md:pr-4">
+                    <h4 class="text-xl text-brand-accent font-serif italic mb-3">The darker, the better</h4>
+                    <p class="text-sm text-brand-text/70">
+                        Our jaggery is dark chocolate brown. This color is the badge of its purity—a sign that the mineral-rich molasses hasn't been bleached away.
+                    </p>
+                </div>
+            </div>
+
+            <p>
+                The result is a complex flavor profile — hints of caramel, smoke, and molasses — that refined sugar could never hope to replicate. It is imperfectly shaped, deeply colored, and perfectly pure.
+            </p>
+        </div>
+
+    </main>
+
+    <!-- Product Action Section -->
+    <section class="w-full bg-white py-24">
+        <div class="max-w-5xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div class="bg-[#F5F5F0] aspect-square rounded flex items-center justify-center p-12">
+                 <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgQMzFvC3X6TCT4qsfxd3ajP5-YFtBQie4rnqWRbH_e5zq5VmHpXEt4Ask66dzypNw4htRocEX0mZJqcpIRprFOyciYZhX1_bj_9V5H2vmN5ookWoFvxMr0R2MchnuQj69OOwzUaDUt7uwAjj4Yt8kkK0Mcaqu0I7YB4ak2xmEOS8XDmqtjc4aUqTxPRKtmTFKLN8dWizbZKm0PidhTgMy9uERvhVDAoI1X1WcQZ9q90EfgV-eXEYh-_w7neGRpNZkVCMJaaUT-ajD" alt="Clean Roots Organic Jaggery Pack" class="w-full h-full object-cover rounded shadow-lg">
+            </div>
+            <div>
+                <span class="text-[10px] tracking-widest text-brand-accent font-bold uppercase mb-4 block font-sans">From the Story</span>
+                <h2 class="text-4xl font-serif text-brand-dark mb-6">Bring this story home</h2>
+                <p class="text-brand-text/70 mb-10 text-lg">
+                    Experience the authentic taste of Mandya. Hand-crushed, chemically untreated, and packed with natural minerals. A small batch harvest is now available.
+                </p>
+                <a href="#" class="inline-block border border-brand-accent text-brand-accent px-8 py-4 text-xs font-bold uppercase tracking-widest hover:bg-brand-accent hover:text-white transition-colors font-sans rounded-sm">
+                    Shop Organic Jaggery <span class="material-icons-outlined text-[10px] ml-2">arrow_forward</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Light Version -->
+    <footer class="bg-brand-beige border-t border-gray-200 text-brand-text">
+        <div class="container mx-auto px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 text-sm font-sans">
+                <!-- Brand Info -->
+                <div class="md:col-span-1">
+                    <div class="flex items-center gap-2 mb-4">
+                        <img src="Clean Roots LOGO.png" alt="Clean Roots Logo" class="h-10 w-auto">
+                    </div>
+                    <p class="text-brand-text/60 mb-6 leading-relaxed text-xs pr-4">
+                        Preserving ancient formulas and traditional Indian wellness practices.
+                    </p>
+                </div>
+
+                <!-- Read Links -->
+                <div>
+                    <h4 class="text-brand-dark font-bold tracking-widest uppercase mb-6 text-[10px]">Read</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-brand-text/60 hover:text-brand-accent transition-colors">Our Philosophy</a></li>
+                        <li><a href="#" class="text-brand-text/60 hover:text-brand-accent transition-colors">Ingredient Journal</a></li>
+                        <li><a href="#" class="text-brand-text/60 hover:text-brand-accent transition-colors">Sustainability</a></li>
+                    </ul>
+                </div>
+
+                <!-- Shop Links -->
+                <div>
+                    <h4 class="text-brand-dark font-bold tracking-widest uppercase mb-6 text-[10px]">Shop</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-brand-text/60 hover:text-brand-accent transition-colors">Pantry Essentials</a></li>
+                        <li><a href="#" class="text-brand-text/60 hover:text-brand-accent transition-colors">Skincare/Bodycare</a></li>
+                        <li><a href="#" class="text-brand-text/60 hover:text-brand-accent transition-colors">Gift Sets</a></li>
+                    </ul>
+                </div>
+
+                <!-- Connect Links -->
+                <div>
+                    <h4 class="text-brand-dark font-bold tracking-widest uppercase mb-6 text-[10px]">Connect</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-brand-text/60 hover:text-brand-accent transition-colors">Instagram</a></li>
+                        <li><a href="#" class="text-brand-text/60 hover:text-brand-accent transition-colors">Newsletter</a></li>
+                        <li><a href="#" class="text-brand-text/60 hover:text-brand-accent transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="container mx-auto px-8 py-6 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center text-[10px] text-brand-text/40 font-sans uppercase tracking-widest">
+            <p>&copy; 2024 Clean Roots. Crafted with care.</p>
+            <div class="flex gap-6 mt-4 md:mt-0">
+                <a href="#" class="hover:text-brand-dark transition-colors">Privacy</a>
+                <a href="#" class="hover:text-brand-dark transition-colors">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

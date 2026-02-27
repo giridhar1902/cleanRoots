@@ -1,0 +1,341 @@
+<!-- Educational Article Page -->
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>How to Identify Real Jaggery - Clean Roots</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;family=Lato:wght@300;400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#3D6F42", // Forest Green from the context description
+                        "primary-dark": "#2C5230",
+                        "secondary": "#E8F0E6",
+                        "background-light": "#FAFAF8", // Warm off-white
+                        "background-dark": "#1A1A1A", // Soft black
+                        "surface-light": "#FFFFFF",
+                        "surface-dark": "#262626",
+                        "text-light": "#333333",
+                        "text-dark": "#E5E5E5",
+                        "accent": "#D4A373", // Earthy gold tone
+                    },
+                    fontFamily: {
+                        display: ["Playfair Display", "serif"],
+                        body: ["Lato", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "4px",
+                    },
+                    typography: (theme) => ({
+                        DEFAULT: {
+                            css: {
+                                color: theme('colors.text-light'),
+                                h1: { fontFamily: theme('fontFamily.display') },
+                                h2: { fontFamily: theme('fontFamily.display'), color: theme('colors.primary') },
+                                h3: { fontFamily: theme('fontFamily.display') },
+                                strong: { color: theme('colors.primary') },
+                            },
+                        },
+                        dark: {
+                            css: {
+                                color: theme('colors.text-dark'),
+                                h2: { color: theme('colors.primary') }, // Keep primary color consistent
+                                strong: { color: theme('colors.primary') },
+                            }
+                        }
+                    }),
+                },
+            },
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark font-body transition-colors duration-300">
+                        <!-- Header -->
+    <header style="font-family: 'Jost', sans-serif;" class="w-full px-8 py-5 flex items-center justify-between border-b border-[#2a3d34]/5 bg-[#fdfbf7] sticky top-0 z-50 transition-colors duration-300">
+        <div class="flex items-center gap-12">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center">
+                <img src="Clean Roots LOGO.png" alt="Clean Roots Logo" class="h-[44px] w-auto object-contain">
+            </a>
+            
+            <!-- Navigation -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="shop.html" class="text-xs font-semibold uppercase tracking-widest text-[#8c8c8c] hover:text-[#eeb430] transition-colors pb-1 border-b border-transparent">Shop</a>
+                <a href="philosophy.html" class="text-xs font-semibold uppercase tracking-widest text-[#8c8c8c] hover:text-[#eeb430] transition-colors pb-1 border-b border-transparent">Our Story</a>
+                <a href="farming.html" class="text-xs font-semibold uppercase tracking-widest text-[#8c8c8c] hover:text-[#eeb430] transition-colors pb-1 border-b border-transparent">Farming</a>
+                <a href="article.html" class="text-xs font-semibold uppercase tracking-widest text-[#2a3d34] hover:text-[#eeb430] transition-colors pb-1 border-b border-[#2a3d34]">Journal</a>
+                <a href="#" class="text-xs font-semibold uppercase tracking-widest text-[#8c8c8c] hover:text-[#eeb430] transition-colors pb-1 border-b border-transparent">Learn</a>
+                <a href="#" class="text-xs font-semibold uppercase tracking-widest text-[#8c8c8c] hover:text-[#eeb430] transition-colors pb-1 border-b border-transparent">Contact</a>
+            </nav>
+        </div>
+
+        <div class="flex items-center gap-6">
+            <!-- Search Bar -->
+            <div class="hidden lg:flex items-center bg-[#2a3d34]/5 rounded-full px-4 py-1.5 w-72 border border-transparent focus-within:border-[#eeb430]/30 transition-colors">
+                <span class="material-icons-outlined text-[#8c8c8c] text-sm mr-2 flex-shrink-0">search</span>
+                <input type="text" placeholder="Search" class="bg-transparent border-none text-xs text-[#2a3d34] w-full focus:ring-0 p-0 placeholder:text-[#8c8c8c] focus:outline-none">
+            </div>
+
+            <!-- Icons -->
+            <div class="flex items-center gap-4 text-[#2a3d34]">
+                <button class="relative hover:text-[#eeb430] transition-colors flex items-center justify-center p-1">
+                    <span class="material-icons-outlined">shopping_bag</span>
+                    <!-- Notification Dot -->
+                    <span class="absolute top-[4px] right-[2px] w-1.5 h-1.5 bg-[#2a3d34] rounded-full"></span>
+                </button>
+                <button class="hover:text-[#eeb430] transition-colors hidden sm:flex items-center justify-center p-1">
+                    <span class="material-icons-outlined">person_outline</span>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" aria-expanded="false" aria-label="Toggle mobile menu" class="md:hidden text-[#2a3d34] flex items-center justify-center p-2 -mr-2 hover:text-[#eeb430] transition-colors">
+                <span class="material-icons-outlined">menu</span>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="fixed top-[85px] left-0 right-0 bottom-0 z-40 bg-[#fdfbf7] border-t border-[#2a3d34]/5 md:hidden transition-all duration-300 ease-in-out opacity-0 pointer-events-none translate-y-4 flex flex-col" style="overflow-y: auto; height: calc(100vh - 85px);">
+            <nav class="flex flex-col px-8 pt-8 pb-32 gap-3 h-full overflow-y-auto">
+                <a href="shop.html" class="flex items-center py-3 text-sm font-semibold uppercase tracking-widest text-[#2a3d34] hover:text-[#eeb430] transition-colors">Shop</a>
+                <a href="philosophy.html" class="flex items-center py-3 text-sm font-semibold uppercase tracking-widest text-[#2a3d34] hover:text-[#eeb430] transition-colors">Our Story</a>
+                <a href="farming.html" class="flex items-center py-3 text-sm font-semibold uppercase tracking-widest text-[#2a3d34] hover:text-[#eeb430] transition-colors">Farming</a>
+                <a href="article.html" class="flex items-center py-3 text-sm font-semibold uppercase tracking-widest text-[#2a3d34] hover:text-[#eeb430] transition-colors">Journal</a>
+                <a href="#" class="flex items-center py-3 text-sm font-semibold uppercase tracking-widest text-[#2a3d34] hover:text-[#eeb430] transition-colors">Learn</a>
+                <a href="#" class="flex items-center py-3 text-sm font-semibold uppercase tracking-widest text-[#2a3d34] hover:text-[#eeb430] transition-colors">Contact</a>
+                <div class="h-px w-full bg-[#2a3d34]/5 my-4"></div>
+                <button class="flex items-center justify-center gap-2 bg-[#2a3d34]/5 py-4 rounded-sm text-xs font-bold uppercase tracking-widest text-[#2a3d34]">
+                    <span class="material-icons-outlined text-base">person_outline</span> Account
+                </button>
+            </nav>
+        </div>
+        
+        <!-- Mobile Menu JS Toggle -->
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const btn = document.getElementById('mobile-menu-btn');
+                const menu = document.getElementById('mobile-menu');
+                const icon = btn ? btn.querySelector('span') : null;
+                
+                if (btn && menu && icon) {
+                    btn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const isClosed = menu.classList.contains('opacity-0');
+                        if (isClosed) {
+                            menu.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+                            menu.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                            icon.textContent = 'close';
+                            btn.setAttribute('aria-expanded', 'true');
+                            document.body.style.overflow = 'hidden';
+                            // Lock mobile Safari
+                            document.body.style.position = 'fixed';
+                            document.body.style.width = '100%';
+                        } else {
+                            menu.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                            menu.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                            icon.textContent = 'menu';
+                            btn.setAttribute('aria-expanded', 'false');
+                            document.body.style.overflow = '';
+                            document.body.style.position = '';
+                            document.body.style.width = '';
+                        }
+                    });
+                }
+            });
+        </script>
+    </header>
+<header class="relative py-20 lg:py-28 bg-secondary dark:bg-[#1f2e22] transition-colors duration-300">
+<div class="max-w-3xl mx-auto px-4 text-center">
+<span class="inline-block py-1 px-3 rounded-full bg-primary/10 dark:bg-primary/20 text-primary text-xs font-bold tracking-widest uppercase mb-6">Traditional Wisdom</span>
+<h1 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
+                How to Identify <span class="italic text-primary">Real Jaggery</span>
+</h1>
+<p class="text-lg md:text-xl text-gray-600 dark:text-gray-300 italic font-display">
+                Rediscovering the lost art of identifying purity in a world of refined sugars.
+            </p>
+<div class="mt-8 flex items-center justify-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+<div class="flex items-center gap-2">
+<span class="material-icons text-base">schedule</span>
+<span>5 min read</span>
+</div>
+<span>•</span>
+<div>By Dr. A. Sharma</div>
+</div>
+</div>
+</header>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+<aside class="hidden lg:block lg:col-span-2 sticky top-32 h-fit">
+<div class="flex flex-col gap-6 items-center">
+<span class="text-xs uppercase tracking-widest text-gray-400 dark:text-gray-500 font-bold">Share</span>
+<button class="p-2 rounded-full bg-surface-light dark:bg-surface-dark shadow-md text-gray-600 dark:text-gray-300 hover:text-primary transition-colors">
+<span class="material-icons text-sm">facebook</span>
+</button>
+<button class="p-2 rounded-full bg-surface-light dark:bg-surface-dark shadow-md text-gray-600 dark:text-gray-300 hover:text-primary transition-colors">
+<span class="material-icons text-sm">link</span>
+</button>
+</div>
+</aside>
+<main class="lg:col-span-7 prose prose-lg dark:prose-invert max-w-none">
+<p class="lead text-xl md:text-2xl text-gray-700 dark:text-gray-300 font-display italic border-l-4 border-primary pl-6 mb-10">
+                    "True jaggery is not just a sweetener; it is concentrated sunlight, earth, and tradition captured in a golden block."
+                </p>
+<p class="text-gray-600 dark:text-gray-300 mb-8">
+                    In the bustling markets of urban India, the bright yellow jaggery often catches the eye. We’ve been conditioned to believe that cleaner, brighter food is better. However, when it comes to *Gur* (Jaggery), looks can be deceiving. The industrial demand for visually appealing products has led to the widespread use of chemicals like sodium hydrosulphite to lighten the color of jaggery.
+                </p>
+<h2 class="text-3xl font-display font-bold text-gray-900 dark:text-white mb-6 mt-12">The Color Spectrum</h2>
+<div class="my-10 rounded-lg overflow-hidden shadow-xl">
+<img alt="Macro shot of dark, textured organic jaggery" class="w-full h-80 object-cover transform hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAPZL4S-87Wz89dHnnsFxNK74uRyuKXgCn12SzQ3Advs-X_0oTPG3wrZWAInn3QUMhoLOEpB5tv_uMM3CzPU3yJE2-_kHOGwWWtao_Qi0VZNZg0KTVuqnpr0VhQACUqmWvWfGUARiz0Tiu-RHat9UwyUZMUDWhJ6yFKBjTE8qT7Y9X87bLedLVGlQTKBBd17XAC9NtZ-4fXhLaHeOkfG71vB6ya7uonUyxHAY5ZI94k4bRXRklLBs25WiJevTMLs-Qc7NqQFTVlaDU"/>
+<div class="bg-surface-light dark:bg-surface-dark p-4 text-sm text-gray-500 dark:text-gray-400 border-t border-gray-100 dark:border-gray-700 italic">
+                        Fig 1. Authentic, chemical-free jaggery typically ranges from dark brown to almost black.
+                    </div>
+</div>
+<p class="text-gray-600 dark:text-gray-300 mb-6">
+                    Real jaggery is dark brown, resembling the color of chocolate or coffee. This darkness comes from the minerals and molasses that are stripped away in refined versions. If your jaggery is a pale, translucent yellow, it has likely been treated with chemicals to bleach impurities.
+                </p>
+<div class="bg-secondary/50 dark:bg-[#253328] p-8 rounded-xl my-12 border border-primary/20">
+<h3 class="font-display text-2xl font-bold text-center mb-8 text-primary">The Purity Test</h3>
+<div class="grid md:grid-cols-2 gap-8">
+<div class="bg-surface-light dark:bg-surface-dark p-6 rounded-lg shadow-sm border-t-4 border-red-400 relative">
+<div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-red-400 text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wide">Avoid This</div>
+<h4 class="font-bold text-lg mb-4 text-center mt-2">Chemically Bleached</h4>
+<ul class="space-y-3 text-sm">
+<li class="flex items-start gap-3">
+<span class="material-icons text-red-400 text-lg mt-0.5">close</span>
+<span><strong>Color:</strong> Bright yellow or pale orange.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-icons text-red-400 text-lg mt-0.5">close</span>
+<span><strong>Taste:</strong> Slightly salty or bitter aftertaste.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-icons text-red-400 text-lg mt-0.5">close</span>
+<span><strong>Texture:</strong> Hard, crystalline, lacks moisture.</span>
+</li>
+</ul>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark p-6 rounded-lg shadow-sm border-t-4 border-primary relative">
+<div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-primary text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wide">Ideally This</div>
+<h4 class="font-bold text-lg mb-4 text-center mt-2">Traditionally Made</h4>
+<ul class="space-y-3 text-sm">
+<li class="flex items-start gap-3">
+<span class="material-icons text-primary text-lg mt-0.5">check_circle</span>
+<span><strong>Color:</strong> Dark brown to blackish.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-icons text-primary text-lg mt-0.5">check_circle</span>
+<span><strong>Taste:</strong> Pure sweetness, hints of caramel.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-icons text-primary text-lg mt-0.5">check_circle</span>
+<span><strong>Texture:</strong> Soft, crumbly, naturally moist.</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<h2 class="text-3xl font-display font-bold text-gray-900 dark:text-white mb-6">A Simple Home Test</h2>
+<p class="text-gray-600 dark:text-gray-300">
+                    Dissolve a small piece of jaggery in a glass of water. Pure jaggery will leave a small amount of residue at the bottom, which is natural sugarcane fiber. Adulterated jaggery might leave a chalky white powder settled at the bottom, indicating the presence of chalk powder often added to increase weight.
+                </p>
+<div class="mt-12 p-8 bg-gray-100 dark:bg-gray-800 rounded-lg text-center">
+<h3 class="font-display text-xl font-bold mb-4">Want to taste the difference?</h3>
+<p class="mb-6 text-sm">We source our jaggery directly from farmers using century-old boiling methods in iron woks.</p>
+<button class="bg-primary hover:bg-primary-dark text-white px-8 py-3 rounded text-sm font-bold uppercase tracking-widest transition-colors shadow-lg shadow-primary/30">
+                        View Our Jaggery Collection
+                    </button>
+</div>
+</main>
+<aside class="lg:col-span-3 lg:pl-8 border-l border-gray-100 dark:border-gray-700">
+<div class="sticky top-32">
+<h3 class="font-display font-bold text-xl mb-6 text-gray-900 dark:text-white">Related Learning</h3>
+<div class="flex flex-col gap-8">
+<a class="group block" href="#">
+<div class="overflow-hidden rounded-lg mb-3">
+<img alt="Turmeric powder texture" class="w-full h-32 object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5s4XkpwkDRYbqMiiSriYCAyz4MBeVA76TDjKkUnmpZ9ACOxtFT11KXQOnbUk5snU2I36GUR5AJnEYKke-21jn1-USY-aZpjJ8MuphJ4PHqOMxMbq67BAWMU23cG1B21Pp58moK-Cvrkmjy8-xQrulFI39SC4msBI9sQA0lEIqRwqvlgxCxlyF2psUK4etbgnstR9-7wRy16SDQxOtg3e4bXMYdFWNRSyj2ZbnWMnchDSJZorGvgwMifxpUCnUCWYXCb8uWiO9Qt2L"/>
+</div>
+<span class="text-xs font-bold text-primary uppercase tracking-wider">Ingredients</span>
+<h4 class="font-display text-lg leading-snug font-bold mt-1 group-hover:text-primary transition-colors">Why Your Turmeric Should Pass the Water Test</h4>
+</a>
+<a class="group block" href="#">
+<div class="overflow-hidden rounded-lg mb-3">
+<img alt="Plastic bottles vs glass" class="w-full h-32 object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9jNrL4qXq8ogJGYEaJED6h0VTo4yLLJI1cS4QsL-PyN7xR-VwzM11W4LLUcTw3bCprBjh2tZVvVdqnrwbh0ZW78cCNOMr5CgsoUpX7a23-gHAn_2C8fTCYJ1rxRtKYI693PUHCTxFBbkxw3M79cIWa8Q-pUG5j3kE_DCts1e48-zqt4u3MVAwX59Xgr-dbYbL5U7C5NP92axnD9OIJB07kBuSl_UUMIs4XJfYB6yTTtW2FWgE_f2kAIqoqg1hwA8UTK617EHKNiVz"/>
+</div>
+<span class="text-xs font-bold text-primary uppercase tracking-wider">Lifestyle</span>
+<h4 class="font-display text-lg leading-snug font-bold mt-1 group-hover:text-primary transition-colors">Hidden Chemicals in Daily Kitchen Ware</h4>
+</a>
+<a class="group block" href="#">
+<div class="overflow-hidden rounded-lg mb-3">
+<img alt="Oil pouring" class="w-full h-32 object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOl-N6R3gJxDf0W8-J1cMAFaH5ZKcNTNi5ixIURcEA_nwAKvUsTjoycpjrcu9dEMCiQuNq5DZdSrStGl3hfFiCM3rv7ea6LbJWgyxasKzNk_-EgsQ2eTrHs_6g62uMiAH9HvBWKZX6eVvgAsbrChY8YPPX8W1-IpDPnWi2NA5bNSZsrTuJbkiYSqqMkj2CEFvU2GlLu-Ber_5kylTERA-0NS9SmDC_Zw7KPuOP91h9oldTl9OASagtANyWHdBtA65u5irzQTsHrkyj"/>
+</div>
+<span class="text-xs font-bold text-primary uppercase tracking-wider">Health</span>
+<h4 class="font-display text-lg leading-snug font-bold mt-1 group-hover:text-primary transition-colors">Cold Pressed vs. Refined: The Truth About Oils</h4>
+</a>
+</div>
+<div class="mt-12 pt-8 border-t border-gray-100 dark:border-gray-700">
+<h4 class="font-display font-bold text-lg mb-2">Join the Movement</h4>
+<p class="text-xs text-gray-500 mb-4">Get weekly insights on clean living delivered to your inbox.</p>
+<form class="flex flex-col gap-2">
+<input class="bg-surface-light dark:bg-surface-dark border border-gray-200 dark:border-gray-600 rounded px-3 py-2 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="Your email address" type="email"/>
+<button class="bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-4 py-2 rounded text-xs font-bold uppercase tracking-widest hover:bg-gray-700 dark:hover:bg-gray-200 transition-colors" type="button">Subscribe</button>
+</form>
+</div>
+</div>
+</aside>
+</div>
+</div>
+<footer class="bg-surface-light dark:bg-surface-dark border-t border-gray-100 dark:border-gray-800 pt-16 pb-8 transition-colors duration-300">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+<div class="col-span-1 md:col-span-1">
+<div class="flex items-center gap-2 mb-6">
+<img src="Clean Roots LOGO.png" alt="Clean Roots Logo" class="h-10 w-auto filter brightness-0 invert">
+</div>
+<p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                        Reconnecting urban homes with traditional Indian wisdom. 100% natural, chemical-free products sourced directly from artisans.
+                    </p>
+</div>
+<div>
+<h5 class="font-bold text-sm uppercase tracking-widest mb-6">Shop</h5>
+<ul class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+<li><a class="hover:text-primary transition-colors" href="#">Pure Jaggery</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Cold Pressed Oils</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Natural Salts</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Gift Hampers</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold text-sm uppercase tracking-widest mb-6">Learn</h5>
+<ul class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+<li><a class="hover:text-primary transition-colors" href="#">Our Sourcing</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">The Blog</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Recipes</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Sustainability</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold text-sm uppercase tracking-widest mb-6">Contact</h5>
+<ul class="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+<li class="flex items-center gap-2"><span class="material-icons text-xs">email</span> hello@cleanroots.in</li>
+<li class="flex items-center gap-2"><span class="material-icons text-xs">phone</span> +91 98765 43210</li>
+<li class="flex items-center gap-2"><span class="material-icons text-xs">place</span> Bangalore, Karnataka</li>
+</ul>
+</div>
+</div>
+<div class="border-t border-gray-200 dark:border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-xs text-gray-400">© 2023 Clean Roots. All rights reserved.</p>
+<div class="flex gap-4">
+<a class="text-gray-400 hover:text-primary" href="#"><span class="material-icons text-lg">facebook</span></a>
+<a class="text-gray-400 hover:text-primary" href="#"><span class="material-icons text-lg">camera_alt</span></a> 
+<a class="text-gray-400 hover:text-primary" href="#"><span class="material-icons text-lg">music_note</span></a> 
+</div>
+</div>
+</div>
+</footer>
+</body></html>
