@@ -34,7 +34,7 @@
 </head>
 <body class="font-sans text-brand-text bg-brand-beige antialiased selection:bg-brand-accent selection:text-brand-dark">
 
-                            <!-- Header -->
+                                        <!-- Header -->
     <header style="font-family: 'Jost', sans-serif;" class="w-full px-8 py-5 flex items-center justify-between border-b border-[#2a3d34]/5 bg-[#fdfbf7] sticky top-0 z-50 transition-colors duration-300">
         <div class="flex items-center gap-12">
             <!-- Logo -->
@@ -62,11 +62,11 @@
 
             <!-- Icons -->
             <div class="flex items-center gap-4 text-[#2a3d34]">
-                <button class="relative hover:text-[#eeb430] transition-colors flex items-center justify-center p-1">
+                <a href="cart.html" id="nav-cart-icon" class="relative hover:text-[#eeb430] transition-colors flex items-center justify-center p-1">
                     <span class="material-icons-outlined">shopping_bag</span>
                     <!-- Notification Dot -->
-                    <span class="absolute top-[4px] right-[2px] w-1.5 h-1.5 bg-[#2a3d34] rounded-full"></span>
-                </button>
+                    <span id="nav-cart-badge" class="absolute top-[4px] right-[2px] w-4 h-4 bg-[#eeb430] rounded-full text-[9px] text-white flex items-center justify-center font-bold opacity-0 transition-opacity">0</span>
+                </a>
                 <button class="hover:text-[#eeb430] transition-colors hidden sm:flex items-center justify-center p-1">
                     <span class="material-icons-outlined">person_outline</span>
                 </button>
@@ -182,14 +182,37 @@
                     <div class="aspect-[4/5] bg-brand-surface rounded-md overflow-hidden mb-6 relative cursor-pointer">
                         <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgQMzFvC3X6TCT4qsfxd3ajP5-YFtBQie4rnqWRbH_e5zq5VmHpXEt4Ask66dzypNw4htRocEX0mZJqcpIRprFOyciYZhX1_bj_9V5H2vmN5ookWoFvxMr0R2MchnuQj69OOwzUaDUt7uwAjj4Yt8kkK0Mcaqu0I7YB4ak2xmEOS8XDmqtjc4aUqTxPRKtmTFKLN8dWizbZKm0PidhTgMy9uERvhVDAoI1X1WcQZ9q90EfgV-eXEYh-_w7neGRpNZkVCMJaaUT-ajD" alt="Heirloom Jaggery" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                     </div>
-                    <div class="flex justify-between items-start mb-2 border-b border-transparent group-hover:border-brand-dark/20 pb-2 transition-colors">
-                        <div>
-                            <h3 class="font-serif text-xl text-brand-dark">Heirloom Jaggery</h3>
-                            <p class="text-brand-gray text-xs mt-1">Naturally processed cane sugar</p>
+                    
+                    <div class="flex flex-col gap-3 mt-3">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h3 class="font-serif text-lg sm:text-xl text-brand-dark">Heirloom Jaggery</h3>
+                                <p class="text-brand-gray text-xs sm:text-sm mt-0.5">Naturally processed cane sugar</p>
+                            </div>
+                            <span class="text-brand-dark text-sm font-medium">$12.00</span>
                         </div>
-                        <span class="text-brand-dark text-sm">$12.00</span>
+                        
+                        <!-- Add to Cart / Qty Stepper Container -->
+                        <div class="flex items-center justify-between h-10 mt-1" data-product-id="p1">
+                            <a href="product-story.html" class="inline-block text-[10px] sm:text-xs font-bold uppercase tracking-widest text-brand-dark hover:text-brand-accent transition-colors">Explore</a>
+                            
+                            <!-- State 1: Add to Cart Button -->
+                            <button onclick="addToCart(this, 'p1')" class="add-to-cart-btn bg-brand-light hover:bg-brand-beige border border-brand-dark/10 text-brand-dark px-4 sm:px-5 py-2 text-[10px] sm:text-xs font-bold uppercase tracking-widest rounded-sm transition-all shadow-sm hover:shadow hover:border-brand-dark/20 flex items-center justify-center gap-2">
+                                <span class="material-icons-outlined text-[14px]">shopping_bag</span> Add
+                            </button>
+
+                            <!-- State 2: Quantity Stepper (Hidden by Default) -->
+                            <div class="quantity-stepper hidden flex items-center rounded-sm bg-brand-light border border-brand-dark/10 p-1 shadow-sm transition-all hover:border-brand-dark/20 hover:shadow">
+                                <button onclick="updateShopQuantity(this, 'p1', -1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-sm flex items-center justify-center text-brand-dark/60 hover:text-brand-dark hover:bg-brand-beige transition-colors">
+                                    <span class="material-icons-outlined text-[14px]">remove</span>
+                                </button>
+                                <span class="qty-display w-8 sm:w-10 text-center text-xs sm:text-sm font-medium text-brand-dark select-none">1</span>
+                                <button onclick="updateShopQuantity(this, 'p1', 1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-sm flex items-center justify-center text-brand-dark/60 hover:text-brand-dark hover:bg-brand-beige transition-colors">
+                                    <span class="material-icons-outlined text-[14px]">add</span>
+                                </button>
+                            </div>
+                        </div>
                     </div>
-                    <a href="product-story.html" class="inline-block text-xs font-bold uppercase tracking-widest text-brand-dark hover:text-brand-accent transition-colors">Explore</a>
                 </div>
 
                 <!-- Product 2 -->
@@ -197,14 +220,37 @@
                     <div class="aspect-[4/5] bg-brand-surface rounded-md overflow-hidden mb-6 relative cursor-pointer">
                         <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDr0I5k0zJmXg4G8L2h3x5-7E9-8Xh8E_9v9bF9G2r1R1qTqQ3zK1Cj3p0d9hG0gV4S3u-R7I8k0s_V4v3_7I5_k4Q-985FwK1eK8S8m2N1YfV5C_a1Z2L4b8v6X2P4p0U9B-8k1nN8yG7e5D2I0P6t5i1P0b0_18J7g4m0l-S3J3G4C2V5t4xK0Q2N1_C1-5D3y" alt="Wild Forest Honey" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                     </div>
-                    <div class="flex justify-between items-start mb-2 border-b border-transparent group-hover:border-brand-dark/20 pb-2 transition-colors">
-                        <div>
-                            <h3 class="font-serif text-xl text-brand-dark">Wild Forest Honey</h3>
-                            <p class="text-brand-gray text-xs mt-1">Raw and unfiltered</p>
+                    
+                    <div class="flex flex-col gap-3 mt-3">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h3 class="font-serif text-lg sm:text-xl text-brand-dark">Wild Forest Honey</h3>
+                                <p class="text-brand-gray text-xs sm:text-sm mt-0.5">Raw and unfiltered</p>
+                            </div>
+                            <span class="text-brand-dark text-sm font-medium">$24.00</span>
                         </div>
-                        <span class="text-brand-dark text-sm">$24.00</span>
+                        
+                        <!-- Add to Cart / Qty Stepper Container -->
+                        <div class="flex items-center justify-between h-10 mt-1" data-product-id="p2">
+                            <a href="product-story.html" class="inline-block text-[10px] sm:text-xs font-bold uppercase tracking-widest text-brand-dark hover:text-brand-accent transition-colors">Explore</a>
+                            
+                            <!-- State 1: Add to Cart Button -->
+                            <button onclick="addToCart(this, 'p2')" class="add-to-cart-btn bg-brand-light hover:bg-brand-beige border border-brand-dark/10 text-brand-dark px-4 sm:px-5 py-2 text-[10px] sm:text-xs font-bold uppercase tracking-widest rounded-sm transition-all shadow-sm hover:shadow hover:border-brand-dark/20 flex items-center justify-center gap-2">
+                                <span class="material-icons-outlined text-[14px]">shopping_bag</span> Add
+                            </button>
+
+                            <!-- State 2: Quantity Stepper (Hidden by Default) -->
+                            <div class="quantity-stepper hidden flex items-center rounded-sm bg-brand-light border border-brand-dark/10 p-1 shadow-sm transition-all hover:border-brand-dark/20 hover:shadow">
+                                <button onclick="updateShopQuantity(this, 'p2', -1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-sm flex items-center justify-center text-brand-dark/60 hover:text-brand-dark hover:bg-brand-beige transition-colors">
+                                    <span class="material-icons-outlined text-[14px]">remove</span>
+                                </button>
+                                <span class="qty-display w-8 sm:w-10 text-center text-xs sm:text-sm font-medium text-brand-dark select-none">1</span>
+                                <button onclick="updateShopQuantity(this, 'p2', 1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-sm flex items-center justify-center text-brand-dark/60 hover:text-brand-dark hover:bg-brand-beige transition-colors">
+                                    <span class="material-icons-outlined text-[14px]">add</span>
+                                </button>
+                            </div>
+                        </div>
                     </div>
-                    <a href="#" class="inline-block text-xs font-bold uppercase tracking-widest text-brand-dark hover:text-brand-accent transition-colors">Explore</a>
                 </div>
 
                 <!-- Product 3 -->
@@ -212,14 +258,37 @@
                     <div class="aspect-[4/5] bg-brand-surface rounded-md overflow-hidden mb-6 relative cursor-pointer">
                         <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5s4XkpwkDRYbqMiiSriYCAyz4MBeVA76TDjKkUnmpZ9ACOxtFT11KXQOnbUk5snU2I36GUR5AJnEYKke-21jn1-USY-aZpjJ8MuphJ4PHqOMxMbq67BAWMU23cG1B21Pp58moK-Cvrkmjy8-xQrulFI39SC4msBI9sQA0lEIqRwqvlgxCxlyF2psUK4etbgnstR9-7wRy16SDQxOtg3e4bXMYdFWNRSyj2ZbnWMnchDSJZorGvgwMifxpUCnUCWYXCb8uWiO9Qt2L" alt="Stone Ground Turmeric" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                     </div>
-                    <div class="flex justify-between items-start mb-2 border-b border-transparent group-hover:border-brand-dark/20 pb-2 transition-colors">
-                        <div>
-                            <h3 class="font-serif text-xl text-brand-dark">Stone Ground Turmeric</h3>
-                            <p class="text-brand-gray text-xs mt-1">High curcumin content</p>
+                    
+                    <div class="flex flex-col gap-3 mt-3">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h3 class="font-serif text-lg sm:text-xl text-brand-dark">Stone Ground Turmeric</h3>
+                                <p class="text-brand-gray text-xs sm:text-sm mt-0.5">High curcumin content</p>
+                            </div>
+                            <span class="text-brand-dark text-sm font-medium">$15.00</span>
                         </div>
-                        <span class="text-brand-dark text-sm">$15.00</span>
+                        
+                        <!-- Add to Cart / Qty Stepper Container -->
+                        <div class="flex items-center justify-between h-10 mt-1" data-product-id="p3">
+                            <a href="product-story.html" class="inline-block text-[10px] sm:text-xs font-bold uppercase tracking-widest text-brand-dark hover:text-brand-accent transition-colors">Explore</a>
+                            
+                            <!-- State 1: Add to Cart Button -->
+                            <button onclick="addToCart(this, 'p3')" class="add-to-cart-btn bg-brand-light hover:bg-brand-beige border border-brand-dark/10 text-brand-dark px-4 sm:px-5 py-2 text-[10px] sm:text-xs font-bold uppercase tracking-widest rounded-sm transition-all shadow-sm hover:shadow hover:border-brand-dark/20 flex items-center justify-center gap-2">
+                                <span class="material-icons-outlined text-[14px]">shopping_bag</span> Add
+                            </button>
+
+                            <!-- State 2: Quantity Stepper (Hidden by Default) -->
+                            <div class="quantity-stepper hidden flex items-center rounded-sm bg-brand-light border border-brand-dark/10 p-1 shadow-sm transition-all hover:border-brand-dark/20 hover:shadow">
+                                <button onclick="updateShopQuantity(this, 'p3', -1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-sm flex items-center justify-center text-brand-dark/60 hover:text-brand-dark hover:bg-brand-beige transition-colors">
+                                    <span class="material-icons-outlined text-[14px]">remove</span>
+                                </button>
+                                <span class="qty-display w-8 sm:w-10 text-center text-xs sm:text-sm font-medium text-brand-dark select-none">1</span>
+                                <button onclick="updateShopQuantity(this, 'p3', 1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-sm flex items-center justify-center text-brand-dark/60 hover:text-brand-dark hover:bg-brand-beige transition-colors">
+                                    <span class="material-icons-outlined text-[14px]">add</span>
+                                </button>
+                            </div>
+                        </div>
                     </div>
-                    <a href="#" class="inline-block text-xs font-bold uppercase tracking-widest text-brand-dark hover:text-brand-accent transition-colors">Explore</a>
                 </div>
 
                 <!-- Product 4 -->
@@ -227,14 +296,37 @@
                     <div class="aspect-[4/5] bg-brand-surface rounded-md overflow-hidden mb-6 relative cursor-pointer">
                         <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOl-N6R3gJxDf0W8-J1cMAFaH5ZKcNTNi5ixIURcEA_nwAKvUsTjoycpjrcu9dEMCiQuNq5DZdSrStGl3hfFiCM3rv7ea6LbJWgyxasKzNk_-EgsQ2eTrHs_6g62uMiAH9HvBWKZX6eVvgAsbrChY8YPPX8W1-IpDPnWi2NA5bNSZsrTuJbkiYSqqMkj2CEFvU2GlLu-Ber_5kylTERA-0NS9SmDC_Zw7KPuOP91h9oldTl9OASagtANyWHdBtA65u5irzQTsHrkyj" alt="Cold Pressed Mustard Oil" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                     </div>
-                    <div class="flex justify-between items-start mb-2 border-b border-transparent group-hover:border-brand-dark/20 pb-2 transition-colors">
-                        <div>
-                            <h3 class="font-serif text-xl text-brand-dark">Pressed Mustard Oil</h3>
-                            <p class="text-brand-gray text-xs mt-1">Traditional extraction method</p>
+                    
+                    <div class="flex flex-col gap-3 mt-3">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h3 class="font-serif text-lg sm:text-xl text-brand-dark">Pressed Mustard Oil</h3>
+                                <p class="text-brand-gray text-xs sm:text-sm mt-0.5">Traditional extraction method</p>
+                            </div>
+                            <span class="text-brand-dark text-sm font-medium">$18.00</span>
                         </div>
-                        <span class="text-brand-dark text-sm">$18.00</span>
+                        
+                        <!-- Add to Cart / Qty Stepper Container -->
+                        <div class="flex items-center justify-between h-10 mt-1" data-product-id="p4">
+                            <a href="product-story.html" class="inline-block text-[10px] sm:text-xs font-bold uppercase tracking-widest text-brand-dark hover:text-brand-accent transition-colors">Explore</a>
+                            
+                            <!-- State 1: Add to Cart Button -->
+                            <button onclick="addToCart(this, 'p4')" class="add-to-cart-btn bg-brand-light hover:bg-brand-beige border border-brand-dark/10 text-brand-dark px-4 sm:px-5 py-2 text-[10px] sm:text-xs font-bold uppercase tracking-widest rounded-sm transition-all shadow-sm hover:shadow hover:border-brand-dark/20 flex items-center justify-center gap-2">
+                                <span class="material-icons-outlined text-[14px]">shopping_bag</span> Add
+                            </button>
+
+                            <!-- State 2: Quantity Stepper (Hidden by Default) -->
+                            <div class="quantity-stepper hidden flex items-center rounded-sm bg-brand-light border border-brand-dark/10 p-1 shadow-sm transition-all hover:border-brand-dark/20 hover:shadow">
+                                <button onclick="updateShopQuantity(this, 'p4', -1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-sm flex items-center justify-center text-brand-dark/60 hover:text-brand-dark hover:bg-brand-beige transition-colors">
+                                    <span class="material-icons-outlined text-[14px]">remove</span>
+                                </button>
+                                <span class="qty-display w-8 sm:w-10 text-center text-xs sm:text-sm font-medium text-brand-dark select-none">1</span>
+                                <button onclick="updateShopQuantity(this, 'p4', 1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-sm flex items-center justify-center text-brand-dark/60 hover:text-brand-dark hover:bg-brand-beige transition-colors">
+                                    <span class="material-icons-outlined text-[14px]">add</span>
+                                </button>
+                            </div>
+                        </div>
                     </div>
-                    <a href="#" class="inline-block text-xs font-bold uppercase tracking-widest text-brand-dark hover:text-brand-accent transition-colors">Explore</a>
                 </div>
 
                 <!-- Product 5 -->
@@ -242,14 +334,37 @@
                     <div class="aspect-[4/5] bg-brand-surface rounded-md overflow-hidden mb-6 relative cursor-pointer">
                         <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA225f_z518rZq30e99X8w3U6-qA2u9y04tT24-Dq25O6xQ9x7X6r0H_s_G4hM_aZ36u7H8Q0mZ0R_Q3r0e_t6wF3rX9Wq_s0K_V3V0_i9R0eX6f4n3x0_s4L4qV2gT-Y6q5M6m6h8qY1vH4z0e9y3P1s6Z3v0Z3v9m1Z_s0g4k0x2F7U9j5y8o2d9a3r9g1" alt="Aromatic Basmati" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                     </div>
-                    <div class="flex justify-between items-start mb-2 border-b border-transparent group-hover:border-brand-dark/20 pb-2 transition-colors">
-                        <div>
-                            <h3 class="font-serif text-xl text-brand-dark">Aromatic Basmati</h3>
-                            <p class="text-brand-gray text-xs mt-1">Aged for exceptional aroma</p>
+                    
+                    <div class="flex flex-col gap-3 mt-3">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h3 class="font-serif text-lg sm:text-xl text-brand-dark">Aromatic Basmati</h3>
+                                <p class="text-brand-gray text-xs sm:text-sm mt-0.5">Aged for exceptional aroma</p>
+                            </div>
+                            <span class="text-brand-dark text-sm font-medium">$22.00</span>
                         </div>
-                        <span class="text-brand-dark text-sm">$22.00</span>
+                        
+                        <!-- Add to Cart / Qty Stepper Container -->
+                        <div class="flex items-center justify-between h-10 mt-1" data-product-id="p5">
+                            <a href="product-story.html" class="inline-block text-[10px] sm:text-xs font-bold uppercase tracking-widest text-brand-dark hover:text-brand-accent transition-colors">Explore</a>
+                            
+                            <!-- State 1: Add to Cart Button -->
+                            <button onclick="addToCart(this, 'p5')" class="add-to-cart-btn bg-brand-light hover:bg-brand-beige border border-brand-dark/10 text-brand-dark px-4 sm:px-5 py-2 text-[10px] sm:text-xs font-bold uppercase tracking-widest rounded-sm transition-all shadow-sm hover:shadow hover:border-brand-dark/20 flex items-center justify-center gap-2">
+                                <span class="material-icons-outlined text-[14px]">shopping_bag</span> Add
+                            </button>
+
+                            <!-- State 2: Quantity Stepper (Hidden by Default) -->
+                            <div class="quantity-stepper hidden flex items-center rounded-sm bg-brand-light border border-brand-dark/10 p-1 shadow-sm transition-all hover:border-brand-dark/20 hover:shadow">
+                                <button onclick="updateShopQuantity(this, 'p5', -1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-sm flex items-center justify-center text-brand-dark/60 hover:text-brand-dark hover:bg-brand-beige transition-colors">
+                                    <span class="material-icons-outlined text-[14px]">remove</span>
+                                </button>
+                                <span class="qty-display w-8 sm:w-10 text-center text-xs sm:text-sm font-medium text-brand-dark select-none">1</span>
+                                <button onclick="updateShopQuantity(this, 'p5', 1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-sm flex items-center justify-center text-brand-dark/60 hover:text-brand-dark hover:bg-brand-beige transition-colors">
+                                    <span class="material-icons-outlined text-[14px]">add</span>
+                                </button>
+                            </div>
+                        </div>
                     </div>
-                    <a href="#" class="inline-block text-xs font-bold uppercase tracking-widest text-brand-dark hover:text-brand-accent transition-colors">Explore</a>
                 </div>
 
                 <!-- Product 6 -->
@@ -257,14 +372,37 @@
                     <div class="aspect-[4/5] bg-brand-surface rounded-md overflow-hidden mb-6 relative cursor-pointer">
                         <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDK099Z_4QhBqy0TfT0rK_4t9lVyQwZz3a2IJUeW110C9s20A45p4m6V30yP1f95d10j2T_W_D9A22H1mK7T912uB42G07S6J63O1_z0q0_qV2Q4fW_7nZ8K57b4u6nZ_2z0o5L8vV756oY207uX8C9m0_N6Z_b7g60g1F4x3S_y07b5a5B4s4E9lY3j0H4k9q8" alt="Himalayan Pink Salt" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
                     </div>
-                    <div class="flex justify-between items-start mb-2 border-b border-transparent group-hover:border-brand-dark/20 pb-2 transition-colors">
-                        <div>
-                            <h3 class="font-serif text-xl text-brand-dark">Himalayan Pink Salt</h3>
-                            <p class="text-brand-gray text-xs mt-1">Pure mineral-rich salt</p>
+                    
+                    <div class="flex flex-col gap-3 mt-3">
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <h3 class="font-serif text-lg sm:text-xl text-brand-dark">Himalayan Pink Salt</h3>
+                                <p class="text-brand-gray text-xs sm:text-sm mt-0.5">Pure mineral-rich salt</p>
+                            </div>
+                            <span class="text-brand-dark text-sm font-medium">$9.00</span>
                         </div>
-                        <span class="text-brand-dark text-sm">$9.00</span>
+                        
+                        <!-- Add to Cart / Qty Stepper Container -->
+                        <div class="flex items-center justify-between h-10 mt-1" data-product-id="p6">
+                            <a href="product-story.html" class="inline-block text-[10px] sm:text-xs font-bold uppercase tracking-widest text-brand-dark hover:text-brand-accent transition-colors">Explore</a>
+                            
+                            <!-- State 1: Add to Cart Button -->
+                            <button onclick="addToCart(this, 'p6')" class="add-to-cart-btn bg-brand-light hover:bg-brand-beige border border-brand-dark/10 text-brand-dark px-4 sm:px-5 py-2 text-[10px] sm:text-xs font-bold uppercase tracking-widest rounded-sm transition-all shadow-sm hover:shadow hover:border-brand-dark/20 flex items-center justify-center gap-2">
+                                <span class="material-icons-outlined text-[14px]">shopping_bag</span> Add
+                            </button>
+
+                            <!-- State 2: Quantity Stepper (Hidden by Default) -->
+                            <div class="quantity-stepper hidden flex items-center rounded-sm bg-brand-light border border-brand-dark/10 p-1 shadow-sm transition-all hover:border-brand-dark/20 hover:shadow">
+                                <button onclick="updateShopQuantity(this, 'p6', -1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-sm flex items-center justify-center text-brand-dark/60 hover:text-brand-dark hover:bg-brand-beige transition-colors">
+                                    <span class="material-icons-outlined text-[14px]">remove</span>
+                                </button>
+                                <span class="qty-display w-8 sm:w-10 text-center text-xs sm:text-sm font-medium text-brand-dark select-none">1</span>
+                                <button onclick="updateShopQuantity(this, 'p6', 1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-sm flex items-center justify-center text-brand-dark/60 hover:text-brand-dark hover:bg-brand-beige transition-colors">
+                                    <span class="material-icons-outlined text-[14px]">add</span>
+                                </button>
+                            </div>
+                        </div>
                     </div>
-                    <a href="#" class="inline-block text-xs font-bold uppercase tracking-widest text-brand-dark hover:text-brand-accent transition-colors">Explore</a>
                 </div>
 
             </div>
@@ -347,7 +485,73 @@
 
     </main>
 
-    <!-- Footer -->
+    
+        <!-- Shop Add to Cart Logic -->
+        <script>
+            // Simple front-end state management
+            const shopCartState = {};
+            
+            function updateCartBadge() {
+                const badge = document.getElementById('nav-cart-badge');
+                if (!badge) return;
+                
+                let totalItems = 0;
+                for (let qty of Object.values(shopCartState)) {
+                    totalItems += qty;
+                }
+                
+                if (totalItems > 0) {
+                    badge.textContent = totalItems;
+                    badge.classList.remove('opacity-0');
+                    // Add a tiny bump animation for feedback
+                    badge.style.transform = 'scale(1.2)';
+                    setTimeout(() => badge.style.transform = 'scale(1)', 150);
+                } else {
+                    badge.classList.add('opacity-0');
+                }
+            }
+
+            function addToCart(btnElement, productId) {
+                // Initialize to 1
+                shopCartState[productId] = 1;
+                
+                const container = btnElement.parentElement;
+                const stepper = container.querySelector('.quantity-stepper');
+                const display = stepper.querySelector('.qty-display');
+                
+                display.textContent = 1;
+                
+                // Transition UI
+                btnElement.classList.add('hidden');
+                stepper.classList.remove('hidden');
+                
+                updateCartBadge();
+            }
+            
+            function updateShopQuantity(btnElement, productId, change) {
+                const currentQty = shopCartState[productId] || 0;
+                const newQty = currentQty + change;
+                
+                const container = btnElement.closest('[data-product-id]');
+                const addBtn = container.querySelector('.add-to-cart-btn');
+                const stepper = container.querySelector('.quantity-stepper');
+                const display = stepper.querySelector('.qty-display');
+                
+                if (newQty <= 0) {
+                    // Revert to Add to Cart state
+                    delete shopCartState[productId];
+                    stepper.classList.add('hidden');
+                    addBtn.classList.remove('hidden');
+                } else {
+                    // Update state and UI
+                    shopCartState[productId] = newQty;
+                    display.textContent = newQty;
+                }
+                
+                updateCartBadge();
+            }
+        </script>
+<!-- Footer -->
     <footer class="bg-brand-beige py-16">
         <div class="container mx-auto px-8">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 text-sm">

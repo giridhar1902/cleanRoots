@@ -1,0 +1,292 @@
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            light: '#fdfbf7',
+                            beige: '#f3f1eb',
+                            dark: '#2a3d34',
+                            accent: '#eeb430',
+                            text: '#2a3d34'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Jost', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 40px -2px rgba(42, 61, 52, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans text-brand-text bg-brand-light antialiased selection:bg-brand-accent selection:text-white flex flex-col min-h-screen">
+
+    <!-- Header will be injected by python script -->
+        <!-- Header -->
+    <header style="font-family: 'Jost', sans-serif;" class="w-full px-8 py-5 flex items-center justify-between border-b border-[#2a3d34]/5 bg-[#fdfbf7] sticky top-0 z-50 transition-colors duration-300">
+        <div class="flex items-center gap-12">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center">
+                <img src="Clean Roots LOGO.png" alt="Clean Roots Logo" class="h-[44px] w-auto object-contain">
+            </a>
+            
+            <!-- Navigation -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="shop.html" class="text-xs font-semibold uppercase tracking-widest text-[#8c8c8c] hover:text-[#eeb430] transition-colors pb-1 border-b border-transparent">Shop</a>
+                <a href="philosophy.html" class="text-xs font-semibold uppercase tracking-widest text-[#8c8c8c] hover:text-[#eeb430] transition-colors pb-1 border-b border-transparent">Our Story</a>
+                <a href="farming.html" class="text-xs font-semibold uppercase tracking-widest text-[#8c8c8c] hover:text-[#eeb430] transition-colors pb-1 border-b border-transparent">Farming</a>
+                <a href="article.html" class="text-xs font-semibold uppercase tracking-widest text-[#8c8c8c] hover:text-[#eeb430] transition-colors pb-1 border-b border-transparent">Journal</a>
+                <a href="#" class="text-xs font-semibold uppercase tracking-widest text-[#8c8c8c] hover:text-[#eeb430] transition-colors pb-1 border-b border-transparent">Learn</a>
+                <a href="#" class="text-xs font-semibold uppercase tracking-widest text-[#8c8c8c] hover:text-[#eeb430] transition-colors pb-1 border-b border-transparent">Contact</a>
+            </nav>
+        </div>
+
+        <div class="flex items-center gap-6">
+            <!-- Search Bar -->
+            <div class="hidden lg:flex items-center bg-[#2a3d34]/5 rounded-full px-4 py-1.5 w-72 border border-transparent focus-within:border-[#eeb430]/30 transition-colors">
+                <span class="material-icons-outlined text-[#8c8c8c] text-sm mr-2 flex-shrink-0">search</span>
+                <input type="text" placeholder="Search" class="bg-transparent border-none text-xs text-[#2a3d34] w-full focus:ring-0 p-0 placeholder:text-[#8c8c8c] focus:outline-none">
+            </div>
+
+            <!-- Icons -->
+            <div class="flex items-center gap-4 text-[#2a3d34]">
+                <button class="relative hover:text-[#eeb430] transition-colors flex items-center justify-center p-1">
+                    <span class="material-icons-outlined">shopping_bag</span>
+                    <!-- Notification Dot -->
+                    <span class="absolute top-[4px] right-[2px] w-1.5 h-1.5 bg-[#2a3d34] rounded-full"></span>
+                </button>
+                <button class="hover:text-[#eeb430] transition-colors hidden sm:flex items-center justify-center p-1">
+                    <span class="material-icons-outlined">person_outline</span>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" aria-expanded="false" aria-label="Toggle mobile menu" class="md:hidden text-[#2a3d34] flex items-center justify-center p-2 -mr-2 hover:text-[#eeb430] transition-colors">
+                <span class="material-icons-outlined">menu</span>
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="fixed top-[85px] left-0 right-0 bottom-0 z-40 bg-[#fdfbf7] border-t border-[#2a3d34]/5 md:hidden transition-all duration-300 ease-in-out opacity-0 pointer-events-none translate-y-4 flex flex-col" style="overflow-y: auto; height: calc(100vh - 85px);">
+            <nav class="flex flex-col px-8 pt-8 pb-32 gap-3 h-full overflow-y-auto">
+                <a href="shop.html" class="flex items-center py-3 text-sm font-semibold uppercase tracking-widest text-[#2a3d34] hover:text-[#eeb430] transition-colors">Shop</a>
+                <a href="philosophy.html" class="flex items-center py-3 text-sm font-semibold uppercase tracking-widest text-[#2a3d34] hover:text-[#eeb430] transition-colors">Our Story</a>
+                <a href="farming.html" class="flex items-center py-3 text-sm font-semibold uppercase tracking-widest text-[#2a3d34] hover:text-[#eeb430] transition-colors">Farming</a>
+                <a href="article.html" class="flex items-center py-3 text-sm font-semibold uppercase tracking-widest text-[#2a3d34] hover:text-[#eeb430] transition-colors">Journal</a>
+                <a href="#" class="flex items-center py-3 text-sm font-semibold uppercase tracking-widest text-[#2a3d34] hover:text-[#eeb430] transition-colors">Learn</a>
+                <a href="#" class="flex items-center py-3 text-sm font-semibold uppercase tracking-widest text-[#2a3d34] hover:text-[#eeb430] transition-colors">Contact</a>
+                <div class="h-px w-full bg-[#2a3d34]/5 my-4"></div>
+                <button class="flex items-center justify-center gap-2 bg-[#2a3d34]/5 py-4 rounded-sm text-xs font-bold uppercase tracking-widest text-[#2a3d34]">
+                    <span class="material-icons-outlined text-base">person_outline</span> Account
+                </button>
+            </nav>
+        </div>
+        
+        <!-- Mobile Menu JS Toggle -->
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const btn = document.getElementById('mobile-menu-btn');
+                const menu = document.getElementById('mobile-menu');
+                const icon = btn ? btn.querySelector('span') : null;
+                
+                if (btn && menu && icon) {
+                    btn.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const isClosed = menu.classList.contains('opacity-0');
+                        if (isClosed) {
+                            menu.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+                            menu.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                            icon.textContent = 'close';
+                            btn.setAttribute('aria-expanded', 'true');
+                            document.body.style.overflow = 'hidden';
+                            // Lock mobile Safari
+                            document.body.style.position = 'fixed';
+                            document.body.style.width = '100%';
+                        } else {
+                            menu.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                            menu.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+                            icon.textContent = 'menu';
+                            btn.setAttribute('aria-expanded', 'false');
+                            document.body.style.overflow = '';
+                            document.body.style.position = '';
+                            document.body.style.width = '';
+                        }
+                    });
+                }
+            });
+        </script>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow pt-16 pb-24">
+        <div class="container mx-auto px-8 max-w-5xl">
+            <!-- Section 1: Page Header -->
+            <div class="mb-12 border-b border-brand-dark/10 pb-8 flex flex-col items-center sm:items-start text-center sm:text-left">
+                <h1 class="text-4xl md:text-5xl font-serif text-brand-dark mb-4">Your Cart</h1>
+                <p id="cart-subtext" class="text-brand-text/60 text-lg">Review your selections before checkout.</p>
+            </div>
+
+            <!-- Cart States -->
+            <div id="cart-container" class="grid lg:grid-cols-12 gap-12 items-start hidden">
+                
+                <!-- Section 2: Cart Items List -->
+                <div class="lg:col-span-8">
+                    <div id="cart-items" class="flex flex-col gap-8">
+                        <!-- Items injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Section 3 & 4: Order Summary & Trust -->
+                <div class="lg:col-span-4 sticky top-28">
+                    <div class="bg-white p-8 shadow-soft rounded-sm border border-brand-dark/5">
+                        <h2 class="text-2xl font-serif text-brand-dark mb-8">Order Summary</h2>
+                        <div class="flex justify-between items-center mb-4 text-brand-text/80 text-sm md:text-base">
+                            <span>Subtotal</span>
+                            <span id="cart-subtotal" class="font-medium">₹0.00</span>
+                        </div>
+                        <div class="flex justify-between items-center mb-8 text-brand-text/60 text-xs md:text-sm">
+                            <span>Shipping</span>
+                            <span>Calculated at checkout</span>
+                        </div>
+                        <div class="h-px w-full bg-brand-dark/10 mb-8"></div>
+                        <div class="flex justify-between items-center mb-10">
+                            <span class="text-base font-medium text-brand-dark">Estimated Total</span>
+                            <span id="cart-total" class="text-2xl font-serif text-brand-dark">₹0.00</span>
+                        </div>
+                        <button class="w-full bg-brand-dark text-white py-4 text-xs font-bold tracking-widest uppercase hover:bg-brand-dark/90 transition-colors mb-6 flex items-center justify-center gap-2">
+                            Proceed to Checkout
+                        </button>
+                        <div class="text-center">
+                            <a href="shop.html" class="inline-block text-brand-dark/60 text-xs font-bold tracking-widest uppercase hover:text-brand-accent transition-colors pb-1 border-b border-transparent hover:border-brand-accent">
+                                Continue Shopping
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Section 4: Trust Reinforcement -->
+                    <div class="mt-10 flex flex-col gap-5 px-4 text-brand-dark/60">
+                        <div class="flex items-center gap-4">
+                            <span class="material-icons-outlined text-[18px]">verified</span>
+                            <span class="text-[10px] font-bold uppercase tracking-widest">100% Certified Organic</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="material-icons-outlined text-[18px]">agriculture</span>
+                            <span class="text-[10px] font-bold uppercase tracking-widest">Direct from Partner Farmers</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="material-icons-outlined text-[18px]">eco</span>
+                            <span class="text-[10px] font-bold uppercase tracking-widest">No Synthetic Chemicals</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="material-icons-outlined text-[18px]">science</span>
+                            <span class="text-[10px] font-bold uppercase tracking-widest">Soil-Tested Farms</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+--
+    <script>
+        // Sample Products Data
+        const initialProducts = [
+            {
+                id: 1,
+                name: "The Golden Soul",
+                descriptor: "Raw Wild Honey",
+                price: 1250,
+                quantity: 1,
+                image: "https://images.unsplash.com/photo-1587049352847-4d4b1a206cb9?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+            },
+            {
+                id: 2,
+                name: "Forest Essence",
+                descriptor: "Cold Pressed Neem Oil",
+                price: 850,
+                quantity: 2,
+                image: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+            }
+        ];
+
+        let products = [...initialProducts];
+
+        // Format currency function
+        const formatCurrency = (amount) => {
+            return '₹' + amount.toFixed(2);
+        };
+
+        // Render Cart Items
+        const renderCart = () => {
+            const container = document.getElementById('cart-items');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const totalEl = document.getElementById('cart-total');
+            const cartContainer = document.getElementById('cart-container');
+            const emptyState = document.getElementById('empty-state');
+            const subtext = document.getElementById('cart-subtext');
+
+            container.innerHTML = '';
+
+            if (products.length === 0) {
+                cartContainer.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+                subtext.classList.add('hidden');
+                return;
+            }
+
+            cartContainer.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+            emptyState.classList.remove('flex');
+            subtext.classList.remove('hidden');
+
+            let subtotal = 0;
+
+            products.forEach((product, index) => {
+                const lineTotal = product.price * product.quantity;
+                subtotal += lineTotal;
+
+                const itemHTML = `
+                    <div class="flex flex-col sm:flex-row gap-6 pb-8 border-b border-brand-dark/5 items-start sm:items-center">
+                        <div class="w-24 h-24 sm:w-32 sm:h-32 rounded-sm overflow-hidden bg-brand-beige flex-shrink-0">
+                            <img src="${` + "`" + `${product.image}` + "`" + `}" alt="${` + "`" + `${product.name}` + "`" + `}" class="w-full h-full object-cover">
+                        </div>
+                        
+                        <div class="flex-grow flex flex-col justify-between h-auto sm:h-32 py-1">
+                            <div>
+                                <a href="product-story.html" class="text-xl sm:text-2xl font-serif text-brand-dark hover:text-brand-accent transition-colors block mb-1">${` + "`" + `${product.name}` + "`" + `}</a>
+                                <p class="text-brand-text/50 text-sm mb-3 font-light">${` + "`" + `${product.descriptor}` + "`" + `}</p>
+                            </div>
+                            <button onclick="removeItem(${` + "`" + `${index}` + "`" + `})" class="self-start text-[10px] text-brand-text/40 hover:text-brand-dark transition-colors uppercase tracking-widest font-bold flex items-center gap-1.5 mt-2 sm:mt-0">
+                                <span class="material-icons-outlined text-[14px]">close</span> Remove
+                            </button>
+                        </div>
+
+                        <div class="flex flex-row items-center justify-between sm:flex-col sm:items-end sm:justify-between w-full sm:w-auto h-auto sm:h-32 py-1 gap-4 sm:gap-0 mt-4 sm:mt-0 pt-4 sm:pt-0 border-t border-brand-dark/5 sm:border-none">
+                            <div class="text-brand-dark font-medium sm:hidden">Price:</div>
+                            <div class="flex items-center border border-brand-dark/10 rounded-sm bg-white">
+                                <button onclick="updateQuantity(${` + "`" + `${index}` + "`" + `}, -1)" class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center text-brand-text/60 hover:text-brand-text hover:bg-brand-dark/5 transition-colors disabled:opacity-30" ${` + "`" + `${product.quantity <= 1 ? 'disabled' : ''}` + "`" + `}>
+                                    <span class="material-icons-outlined text-[16px]">remove</span>
+                                </button>
+                                <span class="w-8 sm:w-10 text-center text-sm font-medium text-brand-dark">${` + "`" + `${product.quantity}` + "`" + `}</span>
+                                <button onclick="updateQuantity(${` + "`" + `${index}` + "`" + `}, 1)" class="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center text-brand-text/60 hover:text-brand-text hover:bg-brand-dark/5 transition-colors">
+                                    <span class="material-icons-outlined text-[16px]">add</span>
+                                </button>
+                            </div>
+                            
+                            <div class="flex flex-col items-end">
+                                <span class="sm:hidden text-brand-text/40 text-[10px] uppercase tracking-widest font-bold mb-1">Total</span>
+                                <div class="text-lg sm:text-xl font-serif text-brand-dark">${` + "`" + `${formatCurrency(lineTotal)}` + "`" + `}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += itemHTML;
+            });
+
+            subtotalEl.textContent = formatCurrency(subtotal);
+            totalEl.textContent = formatCurrency(subtotal);
+        };
+
+        const updateQuantity = (index, change) => {

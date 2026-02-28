@@ -29,11 +29,11 @@ header_template = """    <!-- Header -->
 
             <!-- Icons -->
             <div class="flex items-center gap-4 text-[#2a3d34]">
-                <button class="relative hover:text-[#eeb430] transition-colors flex items-center justify-center p-1">
+                <a href="cart.html" id="nav-cart-icon" class="relative hover:text-[#eeb430] transition-colors flex items-center justify-center p-1">
                     <span class="material-icons-outlined">shopping_bag</span>
                     <!-- Notification Dot -->
-                    <span class="absolute top-[4px] right-[2px] w-1.5 h-1.5 bg-[#2a3d34] rounded-full"></span>
-                </button>
+                    <span id="nav-cart-badge" class="absolute top-[4px] right-[2px] w-4 h-4 bg-[#eeb430] rounded-full text-[9px] text-white flex items-center justify-center font-bold opacity-0 transition-opacity">0</span>
+                </a>
                 <button class="hover:text-[#eeb430] transition-colors hidden sm:flex items-center justify-center p-1">
                     <span class="material-icons-outlined">person_outline</span>
                 </button>
@@ -124,7 +124,8 @@ files = [
     ('golden-soul.html', 'story'),
     ('farming.html', 'farming'),
     ('article.html', 'journal'),
-    ('product-story.html', 'shop') # Mark shop mostly active for product detail
+    ('product-story.html', 'shop'), # Mark shop mostly active for product detail
+    ('cart.html', 'none')
 ]
 
 for filename, active_page in files:
